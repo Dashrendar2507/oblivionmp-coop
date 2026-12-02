@@ -48,6 +48,12 @@ been played on 1.2 yet. Everything in the 1.1 section below still applies, excep
   OblivionMP that isn't meant for mods. If a later OblivionMP changes it, the menu stays hidden and the player's
   log says "Could not show the wait menu": the host then sets `"HideWaitMenu": false` in
   `<server folder>\mods\OblivionMp.Sdk\client\config.json`, and the vote works again.
+* **Shops are open while their street door is** (since 0.10.3). OblivionMP's server opens and locks shop doors on
+  one schedule for everyone (10:00 to 22:00 by default, in
+  `<server folder>\mods\OblivionMp.SeedLoader\server\config.json`), not on each shopkeeper's own hours. The mod
+  follows the door: open door, no trespassing; locked door, the shop is closed. So you can't be caught trespassing in
+  a shop that closes while you're inside, and a few trainers who work from home have their house open while its
+  door is unlocked.
 * **Getting back up after dying should no longer need a rejoin.** OblivionMP 1.2 fixed the rebirth described in the
   1.1 section below. If you still see "Still on the ground? Quit and rejoin" on 1.2, please report it.
 
