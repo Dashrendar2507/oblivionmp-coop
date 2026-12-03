@@ -54,6 +54,11 @@ been played on 1.2 yet. Everything in the 1.1 section below still applies, excep
   follows the door: open door, no trespassing; locked door, the shop is closed. So you can't be caught trespassing in
   a shop that closes while you're inside, and a few trainers who work from home have their house open while its
   door is unlocked.
+* **NPCs don't follow their daily schedule while nobody is near** (OblivionMP). Shopkeepers stay behind the counter
+  all night, and an NPC stays wherever a player's game last saw them. Since 0.10.4 the mod puts sellers back at their
+  counter while their shop is open ("Shopkeepers at their counter" on the page), so a shop never stands empty in the
+  day. It moves them the way OblivionMP moves an NPC through a door, which isn't a documented part of the SDK: if a
+  shopkeeper still doesn't show up, the server log says "didn't reach".
 * **Getting back up after dying should no longer need a rejoin.** OblivionMP 1.2 fixed the rebirth described in the
   1.1 section below. If you still see "Still on the ground? Quit and rejoin" on 1.2, please report it.
 

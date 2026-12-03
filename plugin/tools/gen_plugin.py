@@ -1024,8 +1024,8 @@ SHOPS_PER_SCRIPT = 20
 
 
 def actor_cells(buf):
-    """{NPC base form id: [cells it is placed in]}, {placed actor ref: its cell}."""
-    by_base, ref_cell = {}, {}
+    """{NPC base form id: [(ref, cell)] where it is placed}, {placed actor ref: its cell}, {placed actor ref: DATA}."""
+    by_base, ref_cell, ref_data = {}, {}, {}
 
     def walk(i, end, cell):
         while i < end:
@@ -1040,22 +1040,27 @@ def actor_cells(buf):
                 data = buf[i + 20:i + 20 + dsize]
                 if flags & 0x00040000:
                     data = zlib.decompress(data[4:])
-                name = dict(tes4.parse_subs(data)).get("NAME")
+                subs = dict(tes4.parse_subs(data))
+                name = subs.get("NAME")
                 if name:
-                    by_base.setdefault(struct.unpack("<I", name[:4])[0], []).append(cell)
+                    by_base.setdefault(struct.unpack("<I", name[:4])[0], []).append((formid, cell))
                 ref_cell[formid] = cell
+                if subs.get("DATA"):
+                    ref_data[formid] = subs["DATA"]
             i += 20 + dsize
 
     walk(0, len(buf), None)
-    return by_base, ref_cell
+    return by_base, ref_cell, ref_data
 
 
 def find_shops(lo):
-    """[{cell, editorId, doors}] for every interior where its owner (an NPC, or a member of the owning faction) offers
-    services, with the doors that lead into it from outside (persistent refs)."""
+    """[{cell, editorId, doors, keepers}] for every interior where its owner (an NPC, or a member of the owning faction)
+    offers services, with the doors that lead into it from outside (persistent refs), and who sells there: each
+    seller's placed reference and the spot they sell from (their own place in the shop, or the place their package
+    names), in the game's units."""
     buf = lo.sources[0].buf
     recs, ref_cell, cell_ws = world_index(buf)
-    placed, actor_cell = actor_cells(buf)
+    placed, actor_cell, actor_data = actor_cells(buf)
     npcs, packs, factions = {}, {}, set()
     for r in tes4.iter_records(buf, want={"NPC_", "PACK", "FACT"}):
         if r.type == "NPC_":
@@ -1080,17 +1085,31 @@ def find_shops(lo):
         if kind == 0:                       # near a reference
             return ref_cell.get(value) or actor_cell.get(value)
         if kind == 3:                       # near the NPC's editor location
-            cells = placed.get(npc, [])
-            return cells[0] if len(cells) == 1 else None
+            spots = placed.get(npc, [])
+            return spots[0][1] if len(spots) == 1 else None
+        return None
+
+    def spot(p, npc, cell):
+        """(the NPC's placed ref, the spot it sells from as DATA) for a services package in that cell, or None."""
+        spots = placed.get(npc, [])
+        if len(spots) != 1:
+            return None
+        ref, at = spots[0]
+        kind, value = struct.unpack_from("<iI", p.get("PLDT"))
+        if kind == 0 and (ref_cell.get(value) == cell or actor_cell.get(value) == cell):
+            data = recs[value].get("DATA") if value in recs else actor_data.get(value)
+            return (ref, data) if data else None
+        if at == cell and ref in actor_data:
+            return ref, actor_data[ref]
         return None
 
     def sells_in(npc):
-        out = set()
+        out = {}
         for v in npcs[npc].all("PKID"):
             p = packs.get(struct.unpack("<I", v)[0])
             d = p.get("PKDT") if p else None
             if d and struct.unpack_from("<I" if len(d) >= 8 else "<H", d)[0] & SERVICES:
-                out.add(where(p, npc))
+                out.setdefault(where(p, npc), p)
         return out
 
     shops = {}
@@ -1102,8 +1121,18 @@ def find_shops(lo):
             continue
         owner = struct.unpack("<I", r.get("XOWN")[:4])[0]
         people = [owner] if owner in npcs else members.get(owner, []) if owner in factions else []
-        if any(c in sells_in(n) for n in people):
-            shops[c] = dict(cell=c, editorId=r.edid, doors=[])
+        sellers = [(n, sells_in(n).get(c)) for n in people]
+        sellers = [(n, p) for n, p in sellers if p is not None]
+        if sellers:
+            keepers = []
+            for n, p in sellers:
+                found = spot(p, n, c)
+                if found:
+                    ref, data = found
+                    x, y, z, _, _, rz = struct.unpack_from("<6f", data)
+                    keepers.append(dict(ref=ref, editorId=npcs[n].edid, pos=[round(x, 1), round(y, 1), round(z, 1)],
+                                        rotZ=round(rz, 4)))
+            shops[c] = dict(cell=c, editorId=r.edid, doors=[], keepers=keepers)
     for f, r in recs.items():
         x = r.get("XTEL") if r.type == "REFR" else None
         if not x or not r.flags & 0x400 or cell_ws.get(ref_cell.get(f)) is None:
@@ -1513,6 +1542,8 @@ def build_main(lo, outdir, only):
                                      done=f"{START_DONE:06X}", intro=f"{START_INTRO:06X}", kit=f"{START_KIT:06X}"),
                        legacy=[f"{BASE + 0x10:06X}", f"{BASE + 0x30:06X}"], tokenName=TOKEN_NAME, deaths=deaths, corpses=corpses,
                        gates=gate_out,
+                       shops=[dict(cell=f"{x['cell']:08X}", editorId=x["editorId"], doors=[f"{d:08X}" for d in x["doors"]],
+                                   keepers=[dict(k, ref=f"{k['ref']:08X}") for k in x["keepers"]]) for x in shops],
                        questItems=[f"{x:08X}" for x in quest_items], quests=mapping), f, indent=1)
     stages = sum(len(q["stages"]) for q in quests)
     patched = sum(len(q["effects"]) for q in quests)

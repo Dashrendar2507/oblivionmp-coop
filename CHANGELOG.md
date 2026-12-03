@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.4 (test build)
+
+* **Shopkeepers are back at their counter while the shop is open.** OblivionMP runs an NPC's daily schedule only
+  while a player is near them; otherwise the server keeps them where a game last left them. In the Imperial City
+  Market District, where a shop's upstairs is a room of its own, shopkeepers who went up to bed stayed up there and
+  the shops had nobody to sell. Now, while a shop's street door is unlocked, a seller who is in another room is moved
+  back to the spot they sell from: the same NPC, not a copy, and only while no player is in the shop or in the room
+  they're in. It uses the way OblivionMP itself moves an NPC that walks through a door, which isn't a documented
+  part of the SDK. New setting on the page: "Shopkeepers at their counter" (on). Shopkeepers still don't go home
+  at night: that schedule isn't run by OblivionMP.
+
 ## 0.10.3 (test build)
 
 * **Shops no longer count as trespassing while they're open.** In the game, a shop is off limits (red door,

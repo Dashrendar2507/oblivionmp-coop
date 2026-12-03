@@ -101,6 +101,7 @@ The server host opens **http://localhost:9060/** on the server computer (see
 | Wait while someone talks | On | New stages reach a player once their conversation ends. |
 | Announce progress in chat | On | "Alice advanced The Quest: ..." |
 | NPCs that quests bring in | On | The server keeps the hidden NPCs and creatures a quest script shows (an ambush, the prison rats), so they appear for everyone. |
+| Shopkeepers at their counter | On | While a shop's street door is open, a shopkeeper who is somewhere else (upstairs, often) is put back at the counter, when no player is in the shop or with them. OblivionMP doesn't run NPCs' daily schedules on its own. |
 
 **Effects of a stage someone else reached.** Each quest stage that does something to the player is tagged with
 what it does: **Teleport**, **Combat**, **Items**, **Status**, **Faction ranks**, **Cut scene**. The player who
