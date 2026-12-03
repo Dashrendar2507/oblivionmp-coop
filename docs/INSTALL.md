@@ -3,8 +3,8 @@
 This guide assumes you've never modded Oblivion before. There are two parts:
 
 * **[The server](#part-1-the-server)**: the person who runs the OblivionMP server installs the mod once.
-* **[Every player's PC](#part-2-every-players-pc)** (the host's too, if they play): one small edit to the game, then
-  join.
+* **[Every player's PC](#part-2-every-players-pc)** (the host's too, if they play): nothing to install. Join, then
+  restart the game once on the first join.
 
 Every step says where it happens: **Server** (the computer that runs the OblivionMP server) or **PC** (the computer
 a player plays on). If you host and play on the same computer, they're still different folders.
@@ -15,7 +15,7 @@ If anything goes differently from what's written here, that's worth a [bug repor
 
 * **Oblivion Remastered**, with all its official plugins. Every copy of the remaster has them; see
   [the Deluxe note](KNOWN-ISSUES.md#everyone-needs-the-deluxe-plugins) if you're not sure.
-* The **ReadyM Launcher**, which you use to join OblivionMP servers.
+* The **ReadyM Launcher** (0.34.1 or later), which you use to join OblivionMP servers.
 * For the host: an **OblivionMP 1.2 server** (see "Server > Installation" in the
   [OblivionMP docs](https://docs.ready.mp)) with the mods it ships with, and the .NET 10 runtime it asks for.
   Co-op Quest Sync needs the **Chat** mod (`OblivionMP.Chat`), which comes with the server.
@@ -74,7 +74,8 @@ Remastered**, **Manage**, **Browse local files**).
 
    Make sure it's `mods\CoopQuestSync\manifest.json`, not `mods\CoopQuestSync\CoopQuestSync\manifest.json`. Unzipping
    tools sometimes add an extra folder.
-4. **Server:** start the server. In its log you should see `CoopQuestSync v0.8.0` in the list of mods it loads, and
+4. **Server:** start the server. In its log you should see `CoopQuestSync v0.10.4` (or whichever version you
+   installed) in the list of mods it loads, and
    lines starting with `[QuestSync]`, including:
    * `Loaded 287 quests / ... stages from the token map`
    * `Quest admin page: http://localhost:9060/`
@@ -84,18 +85,6 @@ Remastered**, **Manage**, **Browse local files**).
 
 That's it for the server. It hands the mod to every player when they join.
 
-### Moving from an OblivionMP 1.0 server
-
-OblivionMP 1.1 comes as a new server folder. Set it up as ReadyM describes (copy `saves`, `data`, `branding` and
-`config.json` from the old server folder into the new one), then:
-
-1. **Server:** copy `coop-quest-sync-state.json` and every `coop-quest-sync-strings*.json` from the old server
-   folder into the new one, next to `server.exe`. They hold the shared progress, the settings and the game's text.
-2. **Server:** copy the **0.8.0** `CoopQuestSync` folder from the zip into the new `<server folder>\mods\`. Don't
-   copy the old 0.6 one: it doesn't load on 1.1.
-3. **Server:** if you made `<old server folder>\mods\CoopQuestSync\server\config.json`, copy it to the same place in
-   the new folder.
-
 ### Moving from OblivionMP 1.1 to 1.2
 
 OblivionMP 1.2 comes as a new server folder, and it needs Co-op Quest Sync **0.10.0** or later: the 1.1 build
@@ -104,7 +93,7 @@ from the old server folder into the new one), then:
 
 1. **Server:** copy `coop-quest-sync-state.json` and every `coop-quest-sync-strings*.json` from the old server
    folder into the new one, next to `server.exe`. They hold the shared progress, the settings and the game's text.
-2. **Server:** copy the `CoopQuestSync` folder from the **0.10.0** zip into the new `<server folder>\mods\`. If you
+2. **Server:** copy the `CoopQuestSync` folder from the newest **0.10** zip into the new `<server folder>\mods\`. If you
    made `<old server folder>\mods\CoopQuestSync\server\config.json`, copy it into the new
    `<server folder>\mods\CoopQuestSync\server\` too.
 3. **Server:** don't copy `coop-quest-sync-original-world.sav`. On its first start in the new folder, the mod keeps
@@ -125,6 +114,18 @@ OblivionMP 1.1.1 also comes as a new server folder, and the mod doesn't change. 
 3. **Server:** don't copy `coop-quest-sync-original-world.sav`. On its first start in the new folder, the mod keeps
    the 1.1.1 package's own start save there again, and the log says `Start save: now the prison cell (...)`.
 4. **Every player's PC:** nothing to do. The ReadyM Launcher updates OblivionMP to 1.1.1 before it connects you.
+
+### Moving from an OblivionMP 1.0 server
+
+OblivionMP 1.1 comes as a new server folder. Set it up as ReadyM describes (copy `saves`, `data`, `branding` and
+`config.json` from the old server folder into the new one), then:
+
+1. **Server:** copy `coop-quest-sync-state.json` and every `coop-quest-sync-strings*.json` from the old server
+   folder into the new one, next to `server.exe`. They hold the shared progress, the settings and the game's text.
+2. **Server:** copy the **0.8.0** `CoopQuestSync` folder from the zip into the new `<server folder>\mods\`. Don't
+   copy the old 0.6 one: it doesn't load on 1.1.
+3. **Server:** if you made `<old server folder>\mods\CoopQuestSync\server\config.json`, copy it to the same place in
+   the new folder.
 
 ### The game's text (nothing to do)
 
@@ -245,8 +246,8 @@ older version of the mod, remove the two lines from **PC:**
 
 ### First join
 
-1. **PC:** join the server through the ReadyM Launcher, as usual. The launcher downloads the mod. On OblivionMP 1.1
-   the game starts straight in the multiplayer world, without the main menu.
+1. **PC:** join the server through the ReadyM Launcher, as usual. The launcher downloads the mod. The game starts
+   straight in the multiplayer world, without the main menu.
 2. **PC:** on your first join, the mod installs its add-on into
    `%APPDATA%\ReadyM.Launcher\Oblivion\Mods\CoopQuestSyncUI\`. It hides pop-ups while you catch up, moves you
    (back where you left, to a teammate, after a respawn), plays the voices and reads the game's text. A note in the top left corner tells you to restart

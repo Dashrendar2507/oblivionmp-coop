@@ -7,20 +7,20 @@ Thanks for playing Co-op Quest Sync! The mod is young, so every report helps, in
 Some things we couldn't test ourselves yet, mostly because they need two or more players. If you try one, a
 **Test report** saying what happened helps a lot, even when it simply worked.
 
-* **Things happening twice on OblivionMP 1.1.** OblivionMP 1.1 replays conversation results, levers and message
-  boxes on nearby players' games, on top of the mod's quest sync. Talk to a quest giver with a teammate nearby: does
-  a journal entry, a quest pop-up, gold or an item arrive twice, or for the player who wasn't talking?
-* **Joining on OblivionMP 1.1**, which starts the game straight in the world: is the catch-up still silent, and does
-  a brand-new character start in the prison, with the choice to play the intro or skip to the sewer exit?
-* **Dying on OblivionMP 1.1**: after getting back up (R, Alt+G, a revive), do Esc and Tab still open? Did you have
-  to rejoin?
-
-* **Sleeping and waiting.** OblivionMP gives each area's clock (the time of day) to one player's game, the area's
-  host. With two or more players in the same area, have the player who **isn't** the host wait a few hours, then
-  sleep in a bed. Does the clock stay moved forward, or snap back after a moment? Did the other players' sky and
-  time change too? If you had enough skill increases, did the **level-up** screen appear when you woke up? We don't
-  know which player is the host, so try it once from each side and tell us who did what.
-* **Fast travel.** Same question: after one player fast travels, does the time of day stay where the trip left it?
+* **Things happening twice.** OblivionMP replays conversation results, levers and message boxes on nearby players'
+  games, on top of the mod's quest sync. Talk to a quest giver with a teammate nearby: does a journal entry, a quest
+  pop-up, gold or an item arrive twice, or for the player who wasn't talking?
+* **Waiting and sleeping** (the party vote). One player waits or sleeps, the others agree with **Alt+Y**: does
+  everyone's clock move? Does the **level-up** screen appear after sleeping with enough skill increases? And the
+  Dark Brotherhood's invitation, which comes while you sleep after your first murder: does Lucien Lachance show up?
+* **Dying and getting back up on OblivionMP 1.2**: after R, Alt+G or a teammate's revive, are you back on your feet
+  without a rejoin? Did "Still on the ground? Quit and rejoin" show?
+* **Closing an Oblivion gate with two players.** One takes the sigil stone: is the other, inside the realm or
+  outside near the gate, sent out or shown the gate closing too?
+* **Shops in the day.** Go into a shop between 10:00 and 22:00, especially in the Imperial City Market District: is
+  the seller behind the counter, and does nobody call it trespassing?
+* **The load-order message.** With ReadyM Launcher 0.34.1 or later, do you still see "Your plugin load order differs
+  from the server's" when you join?
 * **Travel to a teammate** (`/coop goto <name>`, **Alt+O**), and to a conversation (**Alt+Y**): into a building,
   into a city, into the Shivering Isles. Did you arrive next to them, or somewhere odd (in a wall, at the door)?
 * **Followers.** Recruit a follower (a quest companion or a hired one). Does it follow the player who recruited it,
@@ -86,8 +86,8 @@ This is the game-side log, including our add-on's `[CoopQuestSyncUI]` lines.
 ### Versions and load order
 
 * **Mod version** (on the server): the `"version"` line in `<server folder>\mods\CoopQuestSync\manifest.json`
-  (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.8.0.zip`.
-* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.1.1`, or
+  (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.10.4.zip`.
+* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.2.0`, or
   the SDK version in the server log's list of mods.
 * **Load order** (on each player's PC): attach your `Plugins.txt` from
   `<game folder>\OblivionRemastered\Content\Dev\ObvData\Data\`.
