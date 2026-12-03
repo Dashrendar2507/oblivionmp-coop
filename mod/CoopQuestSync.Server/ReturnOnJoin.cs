@@ -1,6 +1,8 @@
 using System.Numerics;
 using Microsoft.Extensions.Logging;
+using OblivionMP.SDK.Common;
 using OblivionMP.SDK.Common.Archetypes;
+using OblivionMP.SDK.Serverside.World;
 using ReadyM.Api.Idents;
 using ReadyM.SDK.Server.Events;
 using ReadyM.SDK.Archetypes.Core;
@@ -43,7 +45,7 @@ public sealed class ReturnSpot
 /// </summary>
 [Service]
 public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents events, QuestTokenSync sync, GameData data,
-    CoopRpc rpc, QuestSyncConfig config, ILogger logger)
+    CoopRpc rpc, QuestSyncConfig config, SpawnPoints spawnPoints, ILogger logger)
 {
     /// <summary>How long a player stays in an area before they are moved: the game must have finished loading it.</summary>
     private const float SettleSeconds = 4f;
@@ -90,6 +92,8 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
     /// <summary>A teammate is joined on a spot they walked through, this far from them (cm): ground, not a wall.</summary>
     private const float NearMin = 100f, NearMax = 800f;
     private const int TrailLength = 15;
+    /// <summary>The spawn point follows the player once they are this far (cm) from it.</summary>
+    private const float AnchorMoveCm = 250f; // under CloseEnough: a join on the spawn point needs no move
 
     private sealed class Session
     {
@@ -129,6 +133,10 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
         public float FirstSeen;
         public PlayerId? RebornTo;
         public ReturnSpot? RebornSpot;
+        /// <summary>Where OblivionMP was last told to start them (<see cref="Anchor"/>), and whether that was checked.</summary>
+        public string? AnchorArea;
+        public Vector3 AnchorPos;
+        public bool AnchorChecked;
     }
 
     /// <summary>A player who travelled to a teammate has arrived next to them.</summary>
@@ -306,7 +314,10 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
                 LowerScreen(id, s);
 
             if (s.Resolved && settled)
+            {
                 Record(main, name, area, s);
+                Anchor(main, name, areaId, area, view, s);
+            }
         }
     }
 
@@ -449,6 +460,43 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
         sync.Returns[name] = spot;
         if (!interior)
             sync.Outdoors[name] = spot;
+    }
+
+    /// <summary>
+    /// OblivionMP 1.3 doesn't keep where a character stood: every join starts at the world save's spot (the prison
+    /// cell, with the mod's start save), and the trip back above goes through the console. A spawn point, saved with
+    /// the character, has OblivionMP start them where they last stood instead, so the trip back usually finds them
+    /// there already. Kept to the spot <see cref="Record"/> notes, renewed when they have moved on; not while they are
+    /// still in the intro (the new start decides where they go), and taken away when "Back where you left" is off.
+    /// A spawn point also applies after a rebirth: <see cref="FinishRebirth"/> then takes them to the party as before.
+    /// </summary>
+    private void Anchor(MainCharacter main, string name, AreaId areaId, string area, QuestTokenSync.PlayerView view, Session s)
+    {
+        if (!sync.Settings.ReturnOnJoin || view.Intro > 0)
+        {
+            if (!s.AnchorChecked)
+            {
+                s.AnchorChecked = true;
+                if (spawnPoints.Get(main) is not null)
+                {
+                    spawnPoints.Set(main, null);
+                    logger.LogInformation("[QuestSync] {Player}: spawn point taken away (they start where the world save says).", name);
+                }
+            }
+            return;
+        }
+        if (s.LastRecord != _clock || main.IsDead)
+            return; // only right after Record noted a spot on the ground
+        var p = main.Position;
+        if (s.AnchorArea == area && Vector3.Distance(p, s.AnchorPos) < AnchorMoveCm)
+            return;
+        var first = s.AnchorArea is null;
+        s.AnchorArea = area;
+        s.AnchorPos = p;
+        s.AnchorChecked = true;
+        spawnPoints.Set(main, new SpawnPoint(areaId, p, main.Rotation));
+        if (first)
+            logger.LogInformation("[QuestSync] {Player}: OblivionMP will start them where they stand ({Area}) when they join again.", name, area);
     }
 
     /// <summary>

@@ -16,7 +16,7 @@ If anything goes differently from what's written here, that's worth a [bug repor
 * **Oblivion Remastered**, with all its official plugins. Every copy of the remaster has them; see
   [the Deluxe note](KNOWN-ISSUES.md#everyone-needs-the-deluxe-plugins) if you're not sure.
 * The **ReadyM Launcher** (0.34.1 or later), which you use to join OblivionMP servers.
-* For the host: an **OblivionMP 1.2 server** (see "Server > Installation" in the
+* For the host: an **OblivionMP 1.3 server** (see "Server > Installation" in the
   [OblivionMP docs](https://docs.ready.mp)) with the mods it ships with, and the .NET 10 runtime it asks for.
   Co-op Quest Sync needs the **Chat** mod (`OblivionMP.Chat`), which comes with the server.
 
@@ -24,7 +24,8 @@ Each OblivionMP version only loads mods built for it, so pick the mod for your s
 
 | OblivionMP server | Co-op Quest Sync |
 | --- | --- |
-| 1.2.0 | 0.10.0 and later |
+| 1.3.0 | 0.11.0 and later |
+| 1.2.0 | 0.10.0 to 0.10.4 |
 | 1.1.0 or 1.1.1 | 0.8.0 to 0.9.10 |
 | 1.0.x | 0.6 and older |
 
@@ -74,7 +75,7 @@ Remastered**, **Manage**, **Browse local files**).
 
    Make sure it's `mods\CoopQuestSync\manifest.json`, not `mods\CoopQuestSync\CoopQuestSync\manifest.json`. Unzipping
    tools sometimes add an extra folder.
-4. **Server:** start the server. In its log you should see `CoopQuestSync v0.10.4` (or whichever version you
+4. **Server:** start the server. In its log you should see `CoopQuestSync v0.11.0` (or whichever version you
    installed) in the list of mods it loads, and
    lines starting with `[QuestSync]`, including:
    * `Loaded 287 quests / ... stages from the token map`
@@ -84,6 +85,28 @@ Remastered**, **Manage**, **Browse local files**).
    Sync** page.
 
 That's it for the server. It hands the mod to every player when they join.
+
+### Moving from OblivionMP 1.2 to 1.3
+
+OblivionMP 1.3 comes as a new server folder, and it needs Co-op Quest Sync **0.11.0** or later: the 0.10 builds
+don't load on it. ReadyM is fixing two 1.3.0 problems in a hotfix (buying from NPCs, and some shop doors that stay
+open at night, see [known issues](KNOWN-ISSUES.md#oblivionmp-13)): if your group shops a lot, you may want to wait
+for it. Set the new server up as ReadyM describes (stop the old server, then copy `saves`, `data`, `branding` and the
+server's own `config.json` from the old server folder into the new one), then:
+
+1. **Server:** copy `coop-quest-sync-state.json` and every `coop-quest-sync-strings*.json` from the old server
+   folder into the new one, next to `server.exe`. They hold the shared progress, the settings and the game's text.
+2. **Server:** copy the `CoopQuestSync` folder from the newest **0.11** zip into the new `<server folder>\mods\`. If you
+   made `<old server folder>\mods\CoopQuestSync\server\config.json`, copy it into the new
+   `<server folder>\mods\CoopQuestSync\server\` too.
+3. **Server:** don't copy `coop-quest-sync-original-world.sav`. On its first start in the new folder, the mod keeps
+   the 1.3 package's own start save there again, and the log says `Start save: now the prison cell (...)`.
+4. **Server:** don't copy `<old server folder>\mods\OblivionMp.SeedLoader\server\config.json`. OblivionMP 1.3 has
+   no door schedule any more: the shopkeepers lock and unlock their own doors, and the mod follows the doors as before.
+5. **Every player's PC:** nothing to do. The ReadyM Launcher updates OblivionMP to 1.3 before it connects you.
+
+The first time each player joins the 1.3 server, the mod still takes them back where they left through the game's
+console. From then on the server keeps that spot for them (a spawn point) and starts them there directly.
 
 ### Moving from OblivionMP 1.1 to 1.2
 

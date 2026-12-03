@@ -308,11 +308,12 @@ public sealed partial class QuestTokenSync(IEntities entities, IServerEvents eve
             _dirty = true;
     }
 
-    private void OnPlayerJoinedArea(PlayerId playerId, AreaId area) => View(playerId).Area = area;
+    // OblivionMP 1.3 names an area with its dimension. The mod plays in the main world: the area alone is kept.
+    private void OnPlayerJoinedArea(PlayerId playerId, FullAreaId area) => View(playerId).Area = area.Area;
 
-    private void OnPlayerLeftArea(PlayerId playerId, AreaId area)
+    private void OnPlayerLeftArea(PlayerId playerId, FullAreaId area)
     {
-        if (_players.TryGetValue(playerId, out var view) && view.Area is { } a && a.Equals(area))
+        if (_players.TryGetValue(playerId, out var view) && view.Area is { } a && a.Equals(area.Area))
             view.Area = null;
     }
 

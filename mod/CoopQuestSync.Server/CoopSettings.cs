@@ -44,12 +44,6 @@ public sealed class CoopSettings
     /// </summary>
     public bool HiddenNpcs { get; set; } = true;
 
-    /// <summary>
-    /// While a shop's street door is unlocked, a seller who is somewhere else is put back at their counter
-    /// (<see cref="ShopKeepers"/>).
-    /// </summary>
-    public bool ShopKeepers { get; set; } = true;
-
     // ---- Conversations ----
 
     /// <summary>Who sees someone's conversation: "everyone", "area" (same interior or exterior space) or "off".</summary>

@@ -285,7 +285,6 @@ function renderSettings() {
     ${srow("Party leader", "Used by \"leader only\" and by respawns.", sel("leader", leaders, st.leader))}
     ${srow("Wait while someone talks", "New stages reach a player once their conversation ends.", chk("holdDuringDialogue", st.holdDuringDialogue))}
     ${srow("Announce progress in chat", "\"Alice advanced The Quest\".", chk("questMessages", st.questMessages))}
-    ${srow("Shopkeepers at their counter", "OblivionMP doesn't run NPCs' daily schedules while no player is near them, so a shopkeeper can be stuck upstairs. On: while a shop's street door is open, a shopkeeper who is elsewhere is put back at the counter (when no player is in the shop or with them).", chk("shopKeepers", st.shopKeepers))}
     ${srow("NPCs that quests bring in", "The server keeps the hidden NPCs and creatures a quest script reveals (an ambush, the prison rats), so they appear for everyone. Off: they never appear under OblivionMP.", chk("hiddenNpcs", st.hiddenNpcs))}
   </div>
   <div class="sgroup"><h3>Effects of a stage someone else reached</h3>

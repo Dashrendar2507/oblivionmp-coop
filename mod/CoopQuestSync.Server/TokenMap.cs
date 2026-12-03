@@ -53,16 +53,6 @@ public sealed class TokenMap
     private readonly Dictionary<uint, (uint, string?)> _deaths = new();
     private readonly Dictionary<uint, (uint, string?)> _gates = new();
     private readonly Dictionary<uint, string?> _corpses = new();
-    private readonly List<Shop> _shops = new();
-
-    /// <summary>A shop: its interior cell, the doors into it from the street, and who sells there from which spot.</summary>
-    public sealed record Shop(uint Cell, string? EditorId, IReadOnlyList<uint> Doors, IReadOnlyList<ShopKeeper> Keepers);
-
-    /// <summary>A seller's placed reference and the spot they sell from, in the game's units (Oblivion.esm's).</summary>
-    public sealed record ShopKeeper(uint Ref, string? EditorId, System.Numerics.Vector3 Position, float RotationZ);
-
-    /// <summary>The shops the plugin keeps open while their door is (see ShopKeepers).</summary>
-    public IReadOnlyList<Shop> Shops => _shops;
 
     /// <summary>A quest the plugin mirrors. <see cref="Sync"/> is false for quests that stay local (the tutorial).</summary>
     public sealed record QuestInfo(string EditorId, string FormId, string? Name, bool Sync, IReadOnlyList<StageInfo> StageInfos)
@@ -112,19 +102,6 @@ public sealed class TokenMap
             foreach (var c in corpses.EnumerateArray())
                 _corpses[ParseHex(c.GetProperty("ref").GetString()!)] =
                     c.TryGetProperty("editorId", out var e) && e.ValueKind == JsonValueKind.String ? e.GetString() : null;
-        if (root.TryGetProperty("shops", out var shops))
-            foreach (var x in shops.EnumerateArray())
-            {
-                var keepers = new List<ShopKeeper>();
-                foreach (var k in x.GetProperty("keepers").EnumerateArray())
-                {
-                    var pos = k.GetProperty("pos");
-                    keepers.Add(new ShopKeeper(ParseHex(k.GetProperty("ref").GetString()!), k.GetProperty("editorId").GetString(),
-                        new System.Numerics.Vector3(pos[0].GetSingle(), pos[1].GetSingle(), pos[2].GetSingle()), k.GetProperty("rotZ").GetSingle()));
-                }
-                _shops.Add(new Shop(ParseHex(x.GetProperty("cell").GetString()!), x.GetProperty("editorId").GetString(),
-                    x.GetProperty("doors").EnumerateArray().Select(d => ParseHex(d.GetString()!)).ToList(), keepers));
-            }
         if (root.TryGetProperty("legacy", out var legacy))
             Legacy = (ParseHex(legacy[0].GetString()!), ParseHex(legacy[1].GetString()!));
         foreach (var q in root.GetProperty("quests").EnumerateArray())

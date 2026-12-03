@@ -13,12 +13,15 @@ Some things we couldn't test ourselves yet, mostly because they need two or more
 * **Waiting and sleeping** (the party vote). One player waits or sleeps, the others agree with **Alt+Y**: does
   everyone's clock move? Does the **level-up** screen appear after sleeping with enough skill increases? And the
   Dark Brotherhood's invitation, which comes while you sleep after your first murder: does Lucien Lachance show up?
-* **Dying and getting back up on OblivionMP 1.2**: after R, Alt+G or a teammate's revive, are you back on your feet
+* **Dying and getting back up on OblivionMP 1.3**: after R, Alt+G or a teammate's revive, are you back on your feet
   without a rejoin? Did "Still on the ground? Quit and rejoin" show?
 * **Closing an Oblivion gate with two players.** One takes the sigil stone: is the other, inside the realm or
   outside near the gate, sent out or shown the gate closing too?
-* **Shops in the day.** Go into a shop between 10:00 and 22:00, especially in the Imperial City Market District: is
-  the seller behind the counter, and does nobody call it trespassing?
+* **Shops by day and night.** Go into a shop in the day, especially in the Imperial City Market District: is the
+  seller behind the counter, and does nobody call it trespassing? Does the door lock at night (on OblivionMP 1.3.0,
+  some Market District doors don't, which ReadyM is fixing)?
+* **Back where you left on 1.3.** Leave the server somewhere, inside a building too, and join again: do you load in
+  right there, without the travel screen? (The first join after the upgrade still uses the travel screen.)
 * **The load-order message.** With ReadyM Launcher 0.34.1 or later, do you still see "Your plugin load order differs
   from the server's" when you join?
 * **Travel to a teammate** (`/coop goto <name>`, **Alt+O**), and to a conversation (**Alt+Y**): into a building,
@@ -86,8 +89,8 @@ This is the game-side log, including our add-on's `[CoopQuestSyncUI]` lines.
 ### Versions and load order
 
 * **Mod version** (on the server): the `"version"` line in `<server folder>\mods\CoopQuestSync\manifest.json`
-  (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.10.4.zip`.
-* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.2.0`, or
+  (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.11.0.zip`.
+* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.3.0`, or
   the SDK version in the server log's list of mods.
 * **Load order** (on each player's PC): attach your `Plugins.txt` from
   `<game folder>\OblivionRemastered\Content\Dev\ObvData\Data\`.

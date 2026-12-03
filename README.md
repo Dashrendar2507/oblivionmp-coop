@@ -5,7 +5,7 @@
 progress is shared live, players who join later catch up silently, and conversations, deaths, travel and rewards are
 handled with a party in mind.
 
-> **Version 0.10, for OblivionMP 1.2.** Built against OblivionMP SDK 1.2.0, for the ReadyM Launcher 0.34.1 or later.
+> **Version 0.11, for OblivionMP 1.3.** Built against OblivionMP SDK 1.3.0, for the ReadyM Launcher 0.34.1 or later.
 > It has been played a lot by a handful of people, but not by many. Expect rough edges and
 > [report what you find](CONTRIBUTING.md): every report helps.
 
@@ -46,8 +46,8 @@ stays in one player's game. The mod shares more of it:
   everyone.
 * **Oblivion gates close for everyone**: when one player takes the sigil stone, the gate closes in every game and
   everyone inside its realm is sent out with them.
-* **Shops are open while their door is.** No more "Trespassing" in an open shop, and shopkeepers are put back
-  behind their counter during opening hours (OblivionMP doesn't run NPCs' daily schedules).
+* **Shops are open while their door is.** No more "Trespassing" in an open shop: the shopkeeper unlocks the door in
+  the morning and locks it at night (OblivionMP 1.3 runs NPCs' daily schedules), and the mod follows the door.
 
 **Party**
 * **Revive instead of death.** When you die you go down. A teammate next to you presses **Alt+H** to bring you back.
@@ -55,8 +55,8 @@ stays in one player's game. The mod shares more of it:
   first (its own "rebirth"), the mod still takes you back to the party.
 * **Travel to a teammate any time** with `/coop goto <name>` or **Alt+O**. Players who'd rather be asked first type
   `/coop goto lock`.
-* **Back where you left.** When you join, you come back where you left, inside buildings too, behind a black
-  travel screen so you don't see the jumps.
+* **Back where you left.** When you join, you come back where you left, inside buildings too. On OblivionMP 1.3
+  the server starts you right there; otherwise the mod takes you there behind a black travel screen.
 * **New characters start in the prison**, like a new game: the server puts a prison-cell start save in place, and
   each newcomer makes their character the game's own way, then plays the intro or skips to the sewer exit. The
   intro plays once per world; later newcomers start at the sewer exit.
@@ -66,7 +66,7 @@ stays in one player's game. The mod shares more of it:
 * Rewards handed out in conversation go to everyone. Quest items (keys, letters) can be shared too (off by default).
 * **No friendly fire** by default: a player's hit on another player does no damage (healing still works). A switch
   on the web page turns it back on.
-* **Wait and sleep together.** OblivionMP 1.2 has one clock for the whole server and turns waiting off. The mod
+* **Wait and sleep together.** OblivionMP has one clock for the whole server and turns waiting off. The mod
   turns it back on with a vote: a player who waits or sleeps asks the others, who agree with **Alt+Y**, and then
   time moves on for everyone.
 * Level scaling and difficulty for the whole session.
@@ -104,9 +104,9 @@ file whether it's on the server or on the player's PC.
    that, nothing else to do.
 
 **Requirements:** Oblivion Remastered with all its official plugins (see [known issues](docs/KNOWN-ISSUES.md)), the
-ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.2.0 server** with the mods it ships with (the Chat mod is
-required). Version 0.10.0 and later are built for OblivionMP 1.2 and don't load on 1.1; versions 0.8.0 to 0.9.10 are
-for 1.1 (1.1.0 or 1.1.1) and don't load on 1.2.
+ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.3.0 server** with the mods it ships with (the Chat mod is
+required). Version 0.11.0 and later are built for OblivionMP 1.3 and don't load on 1.2; versions 0.10.0 to 0.10.4 are
+for 1.2, and 0.8.0 to 0.9.10 for 1.1 ([which version for which server](docs/INSTALL.md#what-you-need)).
 
 ## Known issues
 
@@ -115,9 +115,10 @@ The important ones (full list in [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)):
 * **OblivionMP replays some of the game's own scripts** (conversation results, levers, message boxes) on nearby
   players' games, so a quest stage or a reward may arrive twice. Please report it if you see it.
 * **Waiting and sleeping go through a party vote**, and the clock jumps forward instead of your character really
-  sleeping, so quests that start while you sleep may not start ([details](docs/KNOWN-ISSUES.md#oblivionmp-12)).
-* **NPCs don't follow their daily schedules** under OblivionMP while no player is near them. The mod keeps shops
-  open and their sellers at the counter, but other NPCs may be somewhere odd for the time of day.
+  sleeping, so quests that start while you sleep may not start ([details](docs/KNOWN-ISSUES.md#oblivionmp-13)).
+* **OblivionMP 1.3.0 can't sell you anything**: buying from an NPC doesn't reach your inventory, and some shop doors
+  (in the Market District, for example) don't lock at night. ReadyM is fixing both in a 1.3.x hotfix
+  ([details](docs/KNOWN-ISSUES.md#oblivionmp-13)).
 * **OblivionMP's own issues** you'll probably meet: the game can crash when you quit; **R** is OblivionMP's
   "rebirth" and fires even while you type in the chat; OblivionMP brings a dead player back by itself after some
   seconds; paying a fine to a guard can move you; and a console command (`coc`, used to put you back inside a
@@ -196,8 +197,8 @@ server, see `plugin/tools/locres.py`. Never commit that file or put it in a zip:
 
 ### Building the mod
 
-Requires the .NET 10 SDK. The mod builds against the OblivionMP SDK 1.2.0 packages from nuget.org, and the build only
-loads on OblivionMP 1.2 servers. From `mod/`:
+Requires the .NET 10 SDK. The mod builds against the OblivionMP SDK 1.3.0 packages from nuget.org, and the build only
+loads on OblivionMP 1.3 servers. From `mod/`:
 
 ```powershell
 .\MakeModFolder.ps1 Release
