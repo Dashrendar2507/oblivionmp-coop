@@ -43,6 +43,9 @@ FUNCS = {
     # Oblivion gates: the one the player came through (from inside its realm), and any gate from outside
     "closecurrentobliviongate": (0x10C0, []),
     "forcecloseobliviongate":   (0x1165, []),
+    # shops: a door's lock, and a cell's public flag (the cell is a form reference, the flag an integer)
+    "getlocked":     (0x1005, None),
+    "setcellpublicflag": (0x10BB, ["ref", "int"]),
 }
 BLOCKS = {"gamemode": 0, "menumode": 1, "onactivate": 2, "onadd": 3}
 OPS = {"||": 1, "&&": 2, "==": 3, "!=": 3, "<": 3, ">": 3, "<=": 3, ">=": 3,

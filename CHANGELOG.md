@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.10.4 (test build)
+
+* **Shopkeepers are back at their counter while the shop is open.** OblivionMP runs an NPC's daily schedule only
+  while a player is near them; otherwise the server keeps them where a game last left them. In the Imperial City
+  Market District, where a shop's upstairs is a room of its own, shopkeepers who went up to bed stayed up there and
+  the shops had nobody to sell. Now, while a shop's street door is unlocked, a seller who is in another room is moved
+  back to the spot they sell from: the same NPC, not a copy, and only while no player is in the shop or in the room
+  they're in. It uses the way OblivionMP itself moves an NPC that walks through a door, which isn't a documented
+  part of the SDK. New setting on the page: "Shopkeepers at their counter" (on). Shopkeepers still don't go home
+  at night: that schedule isn't run by OblivionMP.
+
+## 0.10.3 (test build)
+
+* **Shops no longer count as trespassing while they're open.** In the game, a shop is off limits (red door,
+  "Trespassing", other people telling you so) unless its owner is behind the counter on their own schedule. Under
+  OblivionMP the owner's schedule isn't kept in every player's game, so a player could find every shop closed in the
+  middle of the afternoon, with the door open. Now the shop's door decides, the way OblivionMP's server opens and
+  locks shop doors on its own schedule (10:00 to 22:00 unless the host changed it): while a door into a shop from
+  the street is unlocked, the shop is open in every player's game; once it's locked, it's closed as in the game.
+  This covers the 74 places a street door leads into where someone sells or trains (shops, and a few trainers who
+  work from home). Back rooms (upstairs, basements) stay private.
+
 ## 0.10.2 (test build)
 
 * **Follows the launcher's plugin order.** ReadyM Launcher 0.34.1 changed how it loads `.esp` files, which may move

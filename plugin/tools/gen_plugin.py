@@ -1012,6 +1012,151 @@ def menu_gate_script(gates, lo):
     return "\r\n".join(lines + ["end"]) + "\r\n"
 
 
+# Shops. In the game a shop is off limits (red door, "Trespassing") unless its owner is running the package where they
+# sell ("Offers Services") in it. Under OblivionMP the owner's schedule isn't kept in every player's game: a player
+# whose game started at night (the start save is at 1:00) found every shop in the Market District closed and was
+# charged with trespassing at mid-afternoon, with the door open and the owner behind the counter (2026-12-02). The
+# server keeps the shop doors on its own schedule instead (the seed loader: unlocked 10:00 to 22:00 by default). So a
+# shop is public, in every player's game, exactly while a door into it from outside is unlocked: SetCellPublicFlag, set
+# again only when the door changes. Its back rooms (upstairs, basement) stay private, as in the game.
+SERVICES = 0x0001       # PKDT flag: the package offers services (trading, training, spells...)
+SHOPS_PER_SCRIPT = 20
+
+
+def actor_cells(buf):
+    """{NPC base form id: [(ref, cell)] where it is placed}, {placed actor ref: its cell}, {placed actor ref: DATA}."""
+    by_base, ref_cell, ref_data = {}, {}, {}
+
+    def walk(i, end, cell):
+        while i < end:
+            t = buf[i:i + 4]
+            if t == b"GRUP":
+                gsize, label, gtype = struct.unpack_from("<IIi", buf, i + 4)
+                walk(i + 20, i + gsize, label if gtype in (6, 8, 9, 10) else None if gtype == 0 else cell)
+                i += gsize
+                continue
+            dsize, flags, formid = struct.unpack_from("<III", buf, i + 4)
+            if t == b"ACHR":
+                data = buf[i + 20:i + 20 + dsize]
+                if flags & 0x00040000:
+                    data = zlib.decompress(data[4:])
+                subs = dict(tes4.parse_subs(data))
+                name = subs.get("NAME")
+                if name:
+                    by_base.setdefault(struct.unpack("<I", name[:4])[0], []).append((formid, cell))
+                ref_cell[formid] = cell
+                if subs.get("DATA"):
+                    ref_data[formid] = subs["DATA"]
+            i += 20 + dsize
+
+    walk(0, len(buf), None)
+    return by_base, ref_cell, ref_data
+
+
+def find_shops(lo):
+    """[{cell, editorId, doors, keepers}] for every interior where its owner (an NPC, or a member of the owning faction)
+    offers services, with the doors that lead into it from outside (persistent refs), and who sells there: each
+    seller's placed reference and the spot they sell from (their own place in the shop, or the place their package
+    names), in the game's units."""
+    buf = lo.sources[0].buf
+    recs, ref_cell, cell_ws = world_index(buf)
+    placed, actor_cell, actor_data = actor_cells(buf)
+    npcs, packs, factions = {}, {}, set()
+    for r in tes4.iter_records(buf, want={"NPC_", "PACK", "FACT"}):
+        if r.type == "NPC_":
+            npcs[r.formid] = r
+        elif r.type == "PACK":
+            packs[r.formid] = r
+        else:
+            factions.add(r.formid)
+    members = {}
+    for f, n in npcs.items():
+        for v in n.all("SNAM"):
+            members.setdefault(struct.unpack_from("<I", v)[0], []).append(f)
+
+    def where(p, npc):
+        """The cell a package runs in, when it is one place."""
+        v = p.get("PLDT")
+        if not v:
+            return None
+        kind, value = struct.unpack_from("<iI", v)
+        if kind == 1:                       # in a cell
+            return value
+        if kind == 0:                       # near a reference
+            return ref_cell.get(value) or actor_cell.get(value)
+        if kind == 3:                       # near the NPC's editor location
+            spots = placed.get(npc, [])
+            return spots[0][1] if len(spots) == 1 else None
+        return None
+
+    def spot(p, npc, cell):
+        """(the NPC's placed ref, the spot it sells from as DATA) for a services package in that cell, or None."""
+        spots = placed.get(npc, [])
+        if len(spots) != 1:
+            return None
+        ref, at = spots[0]
+        kind, value = struct.unpack_from("<iI", p.get("PLDT"))
+        if kind == 0 and (ref_cell.get(value) == cell or actor_cell.get(value) == cell):
+            data = recs[value].get("DATA") if value in recs else actor_data.get(value)
+            return (ref, data) if data else None
+        if at == cell and ref in actor_data:
+            return ref, actor_data[ref]
+        return None
+
+    def sells_in(npc):
+        out = {}
+        for v in npcs[npc].all("PKID"):
+            p = packs.get(struct.unpack("<I", v)[0])
+            d = p.get("PKDT") if p else None
+            if d and struct.unpack_from("<I" if len(d) >= 8 else "<H", d)[0] & SERVICES:
+                out.setdefault(where(p, npc), p)
+        return out
+
+    shops = {}
+    for c, r in recs.items():
+        if r.type != "CELL" or cell_ws.get(c) is not None or not r.get("XOWN"):
+            continue
+        data = r.get("DATA")
+        if not data or data[0] & 0x20:      # public already
+            continue
+        owner = struct.unpack("<I", r.get("XOWN")[:4])[0]
+        people = [owner] if owner in npcs else members.get(owner, []) if owner in factions else []
+        sellers = [(n, sells_in(n).get(c)) for n in people]
+        sellers = [(n, p) for n, p in sellers if p is not None]
+        if sellers:
+            keepers = []
+            for n, p in sellers:
+                found = spot(p, n, c)
+                if found:
+                    ref, data = found
+                    x, y, z, _, _, rz = struct.unpack_from("<6f", data)
+                    keepers.append(dict(ref=ref, editorId=npcs[n].edid, pos=[round(x, 1), round(y, 1), round(z, 1)],
+                                        rotZ=round(rz, 4)))
+            shops[c] = dict(cell=c, editorId=r.edid, doors=[], keepers=keepers)
+    for f, r in recs.items():
+        x = r.get("XTEL") if r.type == "REFR" else None
+        if not x or not r.flags & 0x400 or cell_ws.get(ref_cell.get(f)) is None:
+            continue
+        to = ref_cell.get(struct.unpack("<I", x[:4])[0])
+        if to in shops:
+            shops[to]["doors"].append(f)
+    return sorted((s for s in shops.values() if s["doors"]), key=lambda s: s["cell"])
+
+
+def shop_script(edid, chunk):
+    """chunk: shops; o<i> is what this game's flag was last set to (1 open, 2 closed, 0 not yet)."""
+    lines = [f"scn {edid}", "float fQuestDelayTime"] + [f"short o{i}" for i in range(len(chunk))]
+    lines += ["begin GameMode", "set fQuestDelayTime to 1"]
+    for i, s in enumerate(chunk):
+        cell = f"CQSPlace{s['cell']:08X}"
+        unlocked = " || ".join(f"CQSRef{d:08X}.GetLocked == 0" for d in s["doors"])
+        lines += [f"if {unlocked}",
+                  f"if o{i} != 1", f"SetCellPublicFlag {cell} 1", f"set o{i} to 1", "endif",
+                  f"elseif o{i} != 2", f"SetCellPublicFlag {cell} 0", f"set o{i} to 2",
+                  "endif"]
+    return "\r\n".join(lines + ["end"]) + "\r\n"
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Records
 
@@ -1363,6 +1508,19 @@ def build_main(lo, outdir, only):
             scpt.append(rec)
             qust.append(quest_record(mod | gqid, f"CQSGates{part}", mod | gsid))
 
+    # Shops open while their door is (see find_shops).
+    shops = [] if only else find_shops(lo)
+    shop_names = {**names, **{f"cqsplace{s['cell']:08x}": s["cell"] for s in shops},
+                  **{f"cqsref{d:08x}": d for s in shops for d in s["doors"]}}
+    for i in range(0, len(shops), SHOPS_PER_SCRIPT):
+        part = i // SHOPS_PER_SCRIPT + 1
+        ssid, sqid = nxt, nxt + 1; nxt += 2
+        rec, size = scpt_record(mod | ssid, f"CQSShopScript{part}", shop_script(f"CQSShopScript{part}", shops[i:i + SHOPS_PER_SCRIPT]),
+                                lambda n: shop_names.get(n.lower()))
+        max_code = max(max_code, size)
+        scpt.append(rec)
+        qust.append(quest_record(mod | sqid, f"CQSShops{part}", mod | ssid))
+
     count = len(glob) + len(clot) + len(scpt) + len(qust) + len(overrides) + len(packs)
     data = tes4write.header(count, nxt, "CoopQuestSync generator",
                             "Mirrors vanilla quest stages into hidden token items for OblivionMP co-op.",
@@ -1384,11 +1542,13 @@ def build_main(lo, outdir, only):
                                      done=f"{START_DONE:06X}", intro=f"{START_INTRO:06X}", kit=f"{START_KIT:06X}"),
                        legacy=[f"{BASE + 0x10:06X}", f"{BASE + 0x30:06X}"], tokenName=TOKEN_NAME, deaths=deaths, corpses=corpses,
                        gates=gate_out,
+                       shops=[dict(cell=f"{x['cell']:08X}", editorId=x["editorId"], doors=[f"{d:08X}" for d in x["doors"]],
+                                   keepers=[dict(k, ref=f"{k['ref']:08X}") for k in x["keepers"]]) for x in shops],
                        questItems=[f"{x:08X}" for x in quest_items], quests=mapping), f, indent=1)
     stages = sum(len(q["stages"]) for q in quests)
     patched = sum(len(q["effects"]) for q in quests)
     print(f"{PLUGIN}: {len(deaths)} actors killed by script watched, {len(corpses)} actors placed dead, "
-          + f"{len(hits)} kills on a hit, {len(gate_out)} Oblivion gates in {len(realms)} realm(s), menu gates: " + (", ".join(f"{g['quest']} {g['stage']} ({g['kind']}, {len(g['packages'])} package(s))" for g in gates) or "none"))
+          + f"{len(hits)} kills on a hit, {len(shops)} shops, {len(gate_out)} Oblivion gates in {len(realms)} realm(s), menu gates: " + (", ".join(f"{g['quest']} {g['stage']} ({g['kind']}, {len(g['packages'])} package(s))" for g in gates) or "none"))
     print(f"{PLUGIN}: {len(quests)} quests, {stages} stages, {patched} stages with guarded effects in "
           f"{len(overrides)} quest overrides, {len(quest_items)} quest items, {count} records, {len(data)} bytes, "
           f"largest script {max_code} bytes")

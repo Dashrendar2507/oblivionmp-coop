@@ -42,6 +42,9 @@ class Game:
         self.closed_current = 0  # CloseCurrentOblivionGate runs
         self.force_closed = []   # refs ForceCloseOblivionGate ran on
         self.weather_released = 0
+        self.locked = set()      # doors that are locked
+        self.public = {}         # cell -> the public flag SetCellPublicFlag last gave it
+        self.public_calls = 0
 
     def setstage(self, q, s):
         self.done.setdefault(q, set()).add(s)
@@ -88,10 +91,12 @@ class Script:
                 return "1" if args[0] in g.where else "0"
             if name == "getdisabled":
                 return "1" if m.group(1) and m.group(1)[:-1] in g.disabled else "0"
+            if name == "getlocked":
+                return "1" if m.group(1) and m.group(1)[:-1] in g.locked else "0"
             if name == "getpos":
                 return str(g.pos["XY".index(args[0].upper())])
             raise Exception(name)
-        e = re.sub(r"(\w+\.)?(GetStageDone|GetStage|GetItemCount|GetPos|GetQuestRunning|GetDead|GetDestroyed|GetIsPlayerBirthsign|GetIsClass|GetCombatTarget|GetDistance|GetInWorldspace|GetInCell|GetDisabled)((?: \w+)*?)(?= ==| !=| >=| <=| >| <|$| \|\|| &&)",
+        e = re.sub(r"(\w+\.)?(GetStageDone|GetStage|GetItemCount|GetPos|GetQuestRunning|GetDead|GetDestroyed|GetIsPlayerBirthsign|GetIsClass|GetCombatTarget|GetDistance|GetInWorldspace|GetInCell|GetDisabled|GetLocked)((?: \w+)*?)(?= ==| !=| >=| <=| >| <|$| \|\|| &&)",
                    fn, expr, flags=re.I)
         # Another reference's script variable.
         e = re.sub(r"\b([A-Za-z_]\w*)\.([A-Za-z_]\w*)\b", lambda m: str(g.refvars.get((m.group(1), m.group(2).lower()), 0)), e)
@@ -173,6 +178,10 @@ class Script:
             elif kw.endswith(".forcecloseobliviongate"):
                 g.force_closed.append(l.split(".")[0])
                 g.destroyed.add(l.split(".")[0])
+            elif kw == "setcellpublicflag":
+                _, cell, flag = l.split()
+                g.public[cell] = int(flag)
+                g.public_calls += 1
             elif kw == "releaseweatheroverride":
                 g.weather_released += 1
             elif kw == "setinchargen":
