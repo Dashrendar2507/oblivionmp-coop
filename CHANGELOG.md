@@ -1,5 +1,15 @@
 # Changelog
 
+## Docs after 0.10.4
+
+* **The docs catch up with OblivionMP 1.2.** The known issues no longer list the 1.1 rebirth that needed a rejoin
+  after dying (OblivionMP 1.2 fixed it) nor the menus that locked after a death (fixed in 0.8.0). The 1.1 notes that
+  still hold on 1.2 (script replay, what scripts change in the world, random gates, hidden NPCs) are now under "How
+  OblivionMP shares the game". The README lists the shared world (gates, scripted deaths, shops) and the wait and
+  sleep vote, and the requirements name OblivionMP 1.2.0 and ReadyM Launcher 0.34.1. USING.md adds `/coop goto lock`,
+  `/coop accept` and a note on the shared world; CONTRIBUTING.md and the issue forms ask for the tests that matter
+  now (the vote, dying on 1.2, gates with two players, shopkeepers).
+
 ## 0.10.4 (test build)
 
 * **Shopkeepers are back at their counter while the shop is open.** OblivionMP runs an NPC's daily schedule only

@@ -1,6 +1,6 @@
 # Known issues and limits
 
-Co-op Quest Sync is young: this is its first public release. These are the things we already know about. If you hit one of them, there's
+Co-op Quest Sync is young, and these are the things we already know about. If you hit one of them, there's
 no need to report it again, unless you have something new to add (a quest where it happens, a log, a way around
 it). OblivionMP itself also has [known issues](https://docs.ready.mp) that aren't caused by this mod.
 
@@ -37,8 +37,9 @@ names worked out from the game's ids.
 
 ## OblivionMP 1.2
 
-Version 0.10.0 is the first build for OblivionMP 1.2. It is the 0.9.10 mod built against the 1.2 SDK, and it hasn't
-been played on 1.2 yet. Everything in the 1.1 section below still applies, except where noted here.
+Versions 0.10.0 and later are built for OblivionMP 1.2.0 (SDK 1.2.0) and don't load on 1.1; testers have played
+them on 1.2 since 0.10.2. OblivionMP 1.2 fixed its rebirth, so getting back up after dying no longer needs a rejoin
+the way it did on 1.1. What's still to know about 1.2:
 
 * **Waiting and sleeping go through a vote** (since 0.10.1). OblivionMP 1.2 keeps one clock for the whole server and
   turns waiting off out of the box. The mod turns the wait menu back on and asks the other players before the clock
@@ -58,60 +59,40 @@ been played on 1.2 yet. Everything in the 1.1 section below still applies, excep
   all night, and an NPC stays wherever a player's game last saw them. Since 0.10.4 the mod puts sellers back at their
   counter while their shop is open ("Shopkeepers at their counter" on the page), so a shop never stands empty in the
   day. It moves them the way OblivionMP moves an NPC through a door, which isn't a documented part of the SDK: if a
-  shopkeeper still doesn't show up, the server log says "didn't reach".
-* **Getting back up after dying should no longer need a rejoin.** OblivionMP 1.2 fixed the rebirth described in the
-  1.1 section below. If you still see "Still on the ground? Quit and rejoin" on 1.2, please report it.
+  shopkeeper still doesn't show up, the server log says "didn't reach". Not tested in game yet.
 
-## OblivionMP 1.1
+## How OblivionMP shares the game
 
-Version 0.8.0 is the first release for OblivionMP 1.1, and it has had much less play on 1.1 than on 1.0. It runs on
-1.1.0 and 1.1.1 (1.1.1 recommended: it no longer counts a player as talking when two NPCs chat next to them, which
-could show a conversation overlay or hold quest stages for nothing). Things 1.1 changed that we haven't tested
-enough yet:
+OblivionMP 1.1 changed how the game runs, and 1.2 works the same way:
 
-* **Getting back up after dying may need a rejoin.** On OblivionMP 1.1, the rebirth's reload (after **R**, Alt+G,
-  a teammate's revive or OblivionMP's own timed rebirth) doesn't run, so your character can stay on the ground in
-  your game. When that happens the mod says "Still on the ground? Quit and rejoin": leave and rejoin the server, and
-  you're back on your feet. This is in OblivionMP's rebirth, not the mod, and we're reporting it to ReadyM.
-* **Esc and the inventory locking is fixed.** Test builds before 0.8.0 could leave Esc and Tab dead after a death, a
-  rejoin outdoors or an Alt+G respawn: OblivionMP saved a reborn character dead, and a position change sent from
-  the server froze the menus until the next loading screen. The server now gives reborn players their health back
-  (also for a character that was saved dead), and moves players through their own game's console instead, which
-  needs the CoopQuestSyncUI add-on. If a character's menus still don't open after a rejoin, please report it. The
-  way out is a new character: on the **server**, with the server stopped, move
-  `<server folder>\saves\players\<ReadyM id>.sav` out of the folder (the server log names the id in a
-  `[QuestSync] Player <id>:` line each time they join). The shared quest progress stays, and the mod catches the
-  new character up.
-* **The game's own scripts are now shared by OblivionMP.** By default, OblivionMP 1.1 replays conversation result
-  scripts, scripted activations (levers, buttons), triggers and message-box buttons on nearby players' games. With
-  the mod's quest sync on top, a quest stage, a journal entry, gold or an item may arrive **twice**, once from
-  OblivionMP and once from the mod, or reach a player who wasn't in the conversation. If you see it, please report
-  the quest and stage, and whether the other player was nearby.
+* **The game's own scripts are shared by OblivionMP.** By default, OblivionMP replays conversation result scripts,
+  scripted activations (levers, buttons), triggers and message-box buttons on nearby players' games. With the mod's
+  quest sync on top, a quest stage, a journal entry, gold or an item may arrive **twice**, once from OblivionMP and
+  once from the mod, or reach a player who wasn't in the conversation. If you see it, please report the quest and
+  stage, and whether the other player was nearby.
 * **Other changes scripts make to the world stay in one player's game.** OblivionMP shares NPC health, positions
-  and containers, but not what a script changes otherwise. Since 0.9.0 the mod shares NPCs killed by script, and
-  since 0.9.9 closed Oblivion gates. Still not shared: which random gates are open (each game picks its own), and
-  things a script shows, hides, locks or unlocks.
+  and containers, but not what a script changes otherwise. The mod shares NPCs killed by a script (since 0.9.0),
+  bodies the game places dead (0.9.2), closed Oblivion gates (0.9.9) and whether a shop is open (0.10.3). Still not
+  shared: which random gates are open (each game picks its own), and things a script shows, hides, locks or unlocks.
 * **Random Oblivion gates lead to a realm each game picks.** Two players going through the same random gate can end
   up in different realms. When the gate is closed, everyone who came in through it is sent out, whichever realm
   they are in. A player who got into a random gate's realm another way (teleporting to a friend) isn't sent out:
   walk out through the realm's own gate. The gates of Kvatch, Bruma, Cheydinhal and the Great Gate have one realm
-  each, so everyone inside is sent out.
+  each, so everyone inside is sent out. Closing a gate with two players in game hasn't been tested yet.
 * **Some NPCs a script brings into the world may still never appear.** Many quests keep an NPC hidden until a script
   shows it. Since 0.9.1 the server makes these NPCs itself so the script can show them, but not the hidden leveled
   creatures (a random pick from a list, about 400), nor anything that appears because a hidden marker is switched
   on. Please report the quest if someone who should show up never does.
-* **The game starts straight in the multiplayer world**, without the main menu, and there are no local saves any
-  more. The mod's add-on, the silent catch-up on join, the new-player start and getting back up after death haven't
-  been tested much this way. Reports welcome, good or bad.
-
-* **"Your plugin load order differs from the server's, DLC areas will not sync"** shows briefly on every join. The
-  ReadyM Launcher adds the mod's two plugins to the game's list after `AltarESPMain.esp` and before
-  `AltarDeluxe.esp`, and OblivionMP then finds `AltarDeluxe.esp` in a different place than the server has it. The
-  mod's quest sync isn't affected. Content from the Deluxe plugin may not sync between players. This needs a fix in
-  the launcher; adding the plugins to `Plugins.txt` by hand doesn't help (it lists them twice and breaks the sync).
-  ReadyM Launcher 0.34.1 (with OblivionMP 1.2) says it fixes `.esp` loading, which may end this message. Since 0.10.2
-  the server follows wherever the launcher puts the mod's plugins (the server log says `Our plugin is in load order
-  slot ...` when it isn't where the mod expected).
+* **The game starts straight in the multiplayer world**, without the main menu, and there are no local saves: your
+  character is kept on the server.
+* **"Your plugin load order differs from the server's, DLC areas will not sync"** showed briefly on every join with
+  older ReadyM Launchers. They added the mod's two plugins after `AltarESPMain.esp` and before `AltarDeluxe.esp`,
+  and OblivionMP then found `AltarDeluxe.esp` in a different place than the server has it. The mod's quest sync
+  isn't affected, but content from the Deluxe plugin may not sync between players. ReadyM Launcher 0.34.1 changed
+  how it loads `.esp` files, which should end this message; tell us if you still see it. Adding the plugins to
+  `Plugins.txt` by hand doesn't help (it lists them twice and breaks the sync). Since 0.10.2 the server follows
+  wherever the launcher puts the mod's plugins (the server log says `Our plugin is in load order slot ...` when it
+  isn't where the mod expected).
 
 ## Quests
 
@@ -127,7 +108,7 @@ enough yet:
 
 ## New players
 
-* **The mod changes the server's start save.** OblivionMP 1.1 starts every new character from `world.sav` in the
+* **The mod changes the server's start save.** OblivionMP (since 1.1) starts every new character from `world.sav` in the
   server's `modloader` folder. With "Start in the prison" on, the server mod writes its prison-cell save over that
   file each time the server starts, and keeps OblivionMP's own as `<server folder>\coop-quest-sync-original-world.sav`.
   An OblivionMP update that brings back its own file is replaced again on the next start. If you swapped
@@ -185,11 +166,12 @@ enough yet:
   dungeons the server doesn't know which area an NPC is in, so calm takes the fighting NPCs within about 40 m of the
   players there instead: a fight further away needs `/coop calm all`.
 * **Followers and companions** aren't shared or synced (OblivionMP's SDK doesn't give mods a way to yet).
-* **Getting back up reloads your character** (on OblivionMP 1.0; on 1.1 see [getting back up after dying needs
-  a rejoin](#oblivionmp-11)). OblivionMP brings a dead player back with its "rebirth", which
+* **Getting back up reloads your character.** OblivionMP brings a dead player back with its "rebirth", which
   reloads you. The mod then takes you back to the party (through the add-on's `coc`/`cow` when that's another
-  building or city), so it takes a load or two, behind a black screen.
-* **OblivionMP brings you back by itself.** After some seconds down (about 10 to 25 in our tests), OblivionMP's
+  building or city), so it takes a load or two, behind a black screen. On OblivionMP 1.1 that reload often didn't
+  run and you needed a rejoin; 1.2 fixed it. If "Still on the ground? Quit and rejoin" still shows on 1.2, rejoin
+  and please report it.
+* **OblivionMP brings you back by itself.** After some seconds down (about 10 to 25 in our tests on 1.0 and 1.1), OblivionMP's
   own rebirth gets you up whether or not a teammate is coming, and **R** does it at once. The mod treats both as a
   respawn and takes you to the party, so the 60 seconds to wait for a revive are often cut short.
 * **The co-op keys also reach the game.** Alt+U also presses U in the game, and so on. If that's a problem, pick
@@ -227,6 +209,9 @@ These come from OblivionMP itself, not the mod; they're listed so you don't chas
 * **A console command (`coc`) occasionally crashes the game** (see Back where you left, above).
 * **A reload with the chat (K) open** can leave the chat stuck until you restart the game. The mod's own trips wait
   until the chat is closed.
+* **After a rebirth**, ReadyM lists for 1.2 that a player may become invisible to the others, custom spells are
+  lost, and a bound weapon or armour conjured before it stays on for good. The mod's revive and respawn go through
+  that rebirth. See [OblivionMP's known issues](https://docs.ready.mp/oblivion-mp/docs/known-issues).
 * **"Multiple entities mapped to the same game object"** errors flooding UE4SS.log: the server ended up with two
   copies of one NPC (seen with an NPC who walked through a load door by himself). It repeats every time someone
   enters that area.

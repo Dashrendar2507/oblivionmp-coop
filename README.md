@@ -5,8 +5,8 @@
 progress is shared live, players who join later catch up silently, and conversations, deaths, travel and rewards are
 handled with a party in mind.
 
-> **Version 0.8.0, for OblivionMP 1.1.** This is the first public release. It has been played a lot by a handful of
-> people, but not by many, and not much yet on OblivionMP 1.1. Expect rough edges and
+> **Version 0.10, for OblivionMP 1.2.** Built against OblivionMP SDK 1.2.0, for the ReadyM Launcher 0.34.1 or later.
+> It has been played a lot by a handful of people, but not by many. Expect rough edges and
 > [report what you find](CONTRIBUTING.md): every report helps.
 
 ## Disclaimer - use of AI
@@ -38,6 +38,17 @@ rejoin. The defaults keep it sane: nobody gets teleported or thrown into a fight
 * **Alt+Y** takes you to whoever is talking, into their building or another world space too.
 * Quest updates wait until you're out of a conversation.
 
+**A shared world.** OblivionMP shares positions, health and containers, but much of what the game's scripts do
+stays in one player's game. The mod shares more of it:
+* NPCs a quest script kills (Captain Renault in the prison, for one) die for everyone, and bodies the game places
+  dead can be looted by anyone.
+* NPCs and creatures a quest keeps hidden until a script shows them (an ambush, the prison rats) appear for
+  everyone.
+* **Oblivion gates close for everyone**: when one player takes the sigil stone, the gate closes in every game and
+  everyone inside its realm is sent out with them.
+* **Shops are open while their door is.** No more "Trespassing" in an open shop, and shopkeepers are put back
+  behind their counter during opening hours (OblivionMP doesn't run NPCs' daily schedules).
+
 **Party**
 * **Revive instead of death.** When you die you go down. A teammate next to you presses **Alt+H** to bring you back.
   After 60 s, or when you press **Alt+G**, you respawn next to the party. If OblivionMP brings you back by itself
@@ -55,6 +66,9 @@ rejoin. The defaults keep it sane: nobody gets teleported or thrown into a fight
 * Rewards handed out in conversation go to everyone. Quest items (keys, letters) can be shared too (off by default).
 * **No friendly fire** by default: a player's hit on another player does no damage (healing still works). A switch
   on the web page turns it back on.
+* **Wait and sleep together.** OblivionMP 1.2 has one clock for the whole server and turns waiting off. The mod
+  turns it back on with a vote: a player who waits or sleeps asks the others, who agree with **Alt+Y**, and then
+  time moves on for everyone.
 * Level scaling and difficulty for the whole session.
 
 **Web admin page** on the server computer (http://localhost:9060/):
@@ -90,28 +104,26 @@ file whether it's on the server or on the player's PC.
    that, nothing else to do.
 
 **Requirements:** Oblivion Remastered with all its official plugins (see [known issues](docs/KNOWN-ISSUES.md)), the
-ReadyM Launcher, and an **OblivionMP 1.2 server** with the mods it ships with (the Chat mod is required). Version
-0.10.0 and later are built for OblivionMP 1.2 and don't load on 1.1; versions 0.8.0 to 0.9.10 are for 1.1 (1.1.0 or
-1.1.1) and don't load on 1.2.
+ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.2.0 server** with the mods it ships with (the Chat mod is
+required). Version 0.10.0 and later are built for OblivionMP 1.2 and don't load on 1.1; versions 0.8.0 to 0.9.10 are
+for 1.1 (1.1.0 or 1.1.1) and don't load on 1.2.
 
 ## Known issues
 
 The important ones (full list in [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)):
 
-* **OblivionMP 1.1 is new**, and the mod has had little play on it so far. OblivionMP 1.1 replays some of the
-  game's own scripts (conversation results, levers, message boxes) on nearby players' games, so a quest stage or a
-  reward may arrive twice. Please report it if you see it.
-* **On OblivionMP 1.2, waiting and sleeping go through a party vote**, and the clock jumps forward instead of your
-  character really sleeping, so quests that start while you sleep may not start
-  ([details](docs/KNOWN-ISSUES.md#oblivionmp-12)). OblivionMP 1.2 also fixed the rebirth that left players on the
-  ground after dying on 1.1.
+* **OblivionMP replays some of the game's own scripts** (conversation results, levers, message boxes) on nearby
+  players' games, so a quest stage or a reward may arrive twice. Please report it if you see it.
+* **Waiting and sleeping go through a party vote**, and the clock jumps forward instead of your character really
+  sleeping, so quests that start while you sleep may not start ([details](docs/KNOWN-ISSUES.md#oblivionmp-12)).
+* **NPCs don't follow their daily schedules** under OblivionMP while no player is near them. The mod keeps shops
+  open and their sellers at the counter, but other NPCs may be somewhere odd for the time of day.
 * **OblivionMP's own issues** you'll probably meet: the game can crash when you quit; **R** is OblivionMP's
   "rebirth" and fires even while you type in the chat; OblivionMP brings a dead player back by itself after some
   seconds; paying a fine to a guard can move you; and a console command (`coc`, used to put you back inside a
   building) occasionally crashes the game.
-* On joining, OblivionMP briefly shows "Your plugin load order differs from the server's, DLC areas will not
-  sync". The launcher puts the mod's plugins before `AltarDeluxe.esp`, which OblivionMP doesn't expect. The mod
-  works; the Deluxe content may not sync between players.
+* With launchers older than 0.34.1, OblivionMP briefly showed "Your plugin load order differs from the server's,
+  DLC areas will not sync" on joining. The mod works either way; tell us if you still see it.
 * Every player needs **all** the game's official plugins, including the **Deluxe** ones (`AltarDeluxe.esp`). The
   remaster comes with all of them.
 * Fights, followers and companions aren't shared: OblivionMP doesn't give mods a way to do it yet.
@@ -147,8 +159,8 @@ The OblivionMP SDK can't read or set the game's own quests, so a small game plug
 
 ### Layout
 
-- `mod/`: the mod itself (server and client halves, plus the generated plugins in `mod/Content/`). See
-  `mod/TESTING.md` for the test plan.
+- `mod/`: the mod itself (server and client halves, plus the generated plugins in `mod/Content/`).
+  `mod/TESTING.md` holds older test walkthroughs that use the `/coop test` commands.
 - `mod/Shared/GameFiles.cs`: finds the game and reads its text from the `.pak` files (used by the server, and by
   the client as a first try before it asks the add-on).
 - `docs/`: the install guide, the keys, commands and settings (`USING.md`), and the known issues.

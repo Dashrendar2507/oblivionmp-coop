@@ -35,19 +35,26 @@ with an R in them while you're down (see [Death](#how-it-plays) below).
   **Alt+G**, you respawn next to the party leader (or the first other player by name, if the leader is the one
   down), wherever they are. If nobody else is playing, you come back where you last stood on solid ground a few
   seconds before you died, so a fall doesn't kill you twice. Getting back up uses OblivionMP's "rebirth", which
-  reloads your character: the screen stays black through that load and the trip back. On OblivionMP 1.1 that reload
-  sometimes doesn't run and you stay on the ground; the game then says "Still on the ground? Quit and rejoin".
+  reloads your character: the screen stays black through that load and the trip back. If that reload doesn't happen
+  (it often didn't on OblivionMP 1.1; 1.2 fixed it), the game says "Still on the ground? Quit and rejoin": rejoin
+  the server and you're back on your feet.
 * **OblivionMP's own rebirth.** OblivionMP brings a dead player back by itself after a while (between about 10 and
   25 seconds in our tests), and **R** does the same at once, even while you type in the chat. The mod can't stop
   either, so it treats them as a respawn: once that reload is over, it takes you to the party (or your last safe
   spot), the same as Alt+G. A revive is only possible before that happens.
-* **Waiting and sleeping** (OblivionMP 1.2). The server has one clock for everyone, so a wait or a night's sleep
+* **Waiting and sleeping**. The server has one clock for everyone, so a wait or a night's sleep
   moves everyone's time. With "Waiting and sleeping" on **Vote** (the default), the wait menu works as usual (**T**,
   or a bed), but confirming it asks the others first: each gets a note, "Alice wants to sleep 8 hours", and has 30
   seconds to agree with **Alt+Y** or `/coop yes`. When everyone has agreed, time moves on for everyone and a message
   says the new time. One `/coop no`, or someone who doesn't answer in time, and nothing happens. Alone on the server,
   the wait happens at once. Your character doesn't play the game's own sleep: the clock jumps forward instead.
-* **New players** start in the prison cell, like a new game. OblivionMP 1.1 starts every new character from one
+* **The world.** OblivionMP shares positions, health and containers, and the mod adds some of what the game's
+  scripts change: an NPC a quest script kills dies for everyone, NPCs a quest brings in appear for everyone, and
+  when a player closes an Oblivion gate it closes in every game; everyone inside its realm is sent out with them. A
+  shop is open while its street door is unlocked (OblivionMP's server opens and locks shop doors, 10:00 to 22:00
+  unless the host changed it), so you're never trespassing in an open shop, and its seller is put back behind the
+  counter if they were elsewhere.
+* **New players** start in the prison cell, like a new game. OblivionMP starts every new character from one
   save on the server; the mod puts a save made in the prison cell there each time the server starts (setting "Start
   in the prison"). The new player makes their character the game's own way, and on arrival the game's own window
   asks: **play the prison intro** (the race menu opens right away; the intro shows the birthsign and class menus
@@ -175,6 +182,9 @@ reaches the stage always gets everything. These switches decide what everyone el
 | `/qs newstart fresh` | With the prison start: offer the prison intro again. Only on a fresh world: the Emperor alive, the prison doors closed. |
 | `/coop follow`, `/coop join`, `/coop revive`, `/coop giveup` | Same as the keys. |
 | `/coop yes`, `/coop no` | Agree to, or refuse, a teammate's wait or sleep. |
+| `/coop goto <name>` | Travel to a teammate. The start of a name is enough. Without a name: the last one you picked, else the leader, else the only other player (same as Alt+O). |
+| `/coop goto lock`, `/coop goto unlock` | Locked: teammates who want to come to you ask first, and you get a note. |
+| `/coop accept [name]` | Let a teammate who asked come to you (the last one who asked, unless you name one). Alt+Y does the same. |
 | `/coop calm` | Stop the fights in your area: each NPC fighting there stops, and guards stop chasing the players there. For a fight that went wrong, such as a quest giver turned hostile. |
 | `/coop calm <name>` | The same in that player's area, and their bounty goes to 0. Case and a final dot don't matter, and the start of a name is enough when only one player matches. |
 | `/coop calm all` | Every area with a player in it. |

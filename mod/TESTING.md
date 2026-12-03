@@ -1,5 +1,10 @@
 # Co-op Quest Sync 0.6.16: every test still to do
 
+> **Old test plan.** This was written for 0.6.16 on OblivionMP 1.0 and is kept for its walkthroughs of the
+> `/coop test` commands. Paths, versions and the "Part 7" upgrade steps are out of date: see
+> [docs/INSTALL.md](../docs/INSTALL.md) for the current setup and [CONTRIBUTING.md](../CONTRIBUTING.md#please-test-these)
+> for what still needs testing.
+
 0.6.16 adds fixes from your 2026-11-13 tests (Part 1) to the combined build: no endless load after Alt+G (0.6.4), a
 note on screen while you're down, `/coop calm near` that sticks, the voice stopping at once, arriving inside a
 building straight on the spot, and a calmer "Taking you back" on join (0.6.7, after the 12:14 crash), no long black screen after a revive (0.6.8/0.6.9), no load with the chat open (0.6.10), lockpicking and pickpocketing shown to the others (0.6.11/0.6.12), merchant bartering shown again (0.6.15), and two new-start fixes (0.6.16, Part 5). It's for OblivionMP **1.0.x** (your server is 1.0.1) and contains:

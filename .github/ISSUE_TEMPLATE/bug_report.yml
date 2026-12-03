@@ -44,6 +44,8 @@ body:
         - Death, revive and respawn (incl. OblivionMP's own rebirth)
         - Back where you left
         - Travel to a teammate (/coop goto, Alt+O, Alt+Y)
+        - Waiting and sleeping (the party vote)
+        - Shared world (Oblivion gates, NPCs killed or brought in by quests, shops and shopkeepers)
         - New characters (prison start, sewer exit, starter kit, character menus)
         - Calming fights (/coop calm)
         - Tags over heads (talking, bartering, lockpicking, pickpocketing...)
@@ -68,7 +70,7 @@ body:
     attributes:
       label: Mod version
       description: The `version` line in `<server folder>\mods\CoopQuestSync\manifest.json` on the server, or the zip name.
-      placeholder: "0.8.0"
+      placeholder: "0.10.4"
     validations:
       required: true
 
@@ -76,8 +78,8 @@ body:
     id: oblivionmp
     attributes:
       label: OblivionMP server version
-      description: The server package's version, such as 1.1.0 (it's in the server folder's name, or the server log's list of mods).
-      placeholder: "1.1.0"
+      description: The server package's version, such as 1.2.0 (it's in the server folder's name, or the server log's list of mods).
+      placeholder: "1.2.0"
     validations:
       required: true
 
