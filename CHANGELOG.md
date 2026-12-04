@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.1 (test build)
+
+* **Trips use OblivionMP's own teleport.** Back where you left, `/coop goto` and Alt+O, Alt+Y to a conversation,
+  back to the party after dying, and a new character's trip to the sewer exit now go through OblivionMP 1.3's
+  teleport instead of the game's console (`coc`, `cow`, `positioncell` run by the add-on). It reaches any building
+  or world space, including interiors missing from the mod's table, and no longer risks the console crash. If a
+  teleport hasn't arrived after 30 seconds, that trip falls back to the console. New setting on the page, "Travel
+  with OblivionMP's teleport" (on); off goes back to the console for every trip.
+
 ## 0.11.0 (test build)
 
 * **Built for OblivionMP 1.3.0** (SDK 1.3.0). It doesn't load on OblivionMP 1.2; 0.10.4 stays the version for 1.2.

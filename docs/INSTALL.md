@@ -75,7 +75,7 @@ Remastered**, **Manage**, **Browse local files**).
 
    Make sure it's `mods\CoopQuestSync\manifest.json`, not `mods\CoopQuestSync\CoopQuestSync\manifest.json`. Unzipping
    tools sometimes add an extra folder.
-4. **Server:** start the server. In its log you should see `CoopQuestSync v0.11.0` (or whichever version you
+4. **Server:** start the server. In its log you should see `CoopQuestSync v0.11.1` (or whichever version you
    installed) in the list of mods it loads, and
    lines starting with `[QuestSync]`, including:
    * `Loaded 287 quests / ... stages from the token map`

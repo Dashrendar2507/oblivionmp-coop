@@ -56,7 +56,7 @@ stays in one player's game. The mod shares more of it:
 * **Travel to a teammate any time** with `/coop goto <name>` or **Alt+O**. Players who'd rather be asked first type
   `/coop goto lock`.
 * **Back where you left.** When you join, you come back where you left, inside buildings too. On OblivionMP 1.3
-  the server starts you right there; otherwise the mod takes you there behind a black travel screen.
+  the server starts you right there; otherwise the mod teleports you there behind a black travel screen.
 * **New characters start in the prison**, like a new game: the server puts a prison-cell start save in place, and
   each newcomer makes their character the game's own way, then plays the intro or skips to the sewer exit. The
   intro plays once per world; later newcomers start at the sewer exit.
@@ -121,8 +121,7 @@ The important ones (full list in [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)):
   ([details](docs/KNOWN-ISSUES.md#oblivionmp-13)).
 * **OblivionMP's own issues** you'll probably meet: the game can crash when you quit; **R** is OblivionMP's
   "rebirth" and fires even while you type in the chat; OblivionMP brings a dead player back by itself after some
-  seconds; paying a fine to a guard can move you; and a console command (`coc`, used to put you back inside a
-  building) occasionally crashes the game.
+  seconds; and paying a fine to a guard can move you.
 * With launchers older than 0.34.1, OblivionMP briefly showed "Your plugin load order differs from the server's,
   DLC areas will not sync" on joining. The mod works either way; tell us if you still see it.
 * Every player needs **all** the game's official plugins, including the **Deluxe** ones (`AltarDeluxe.esp`). The
@@ -154,7 +153,8 @@ The OblivionMP SDK can't read or set the game's own quests, so a small game plug
 3. `CoopQuestSyncDialogue.esp` does the same for dialogue lines and menus, which is how the conversation overlay
    works.
 4. The `CoopQuestSyncUI` UE4SS add-on does what neither the SDK nor a plugin can: it closes the "Quest Added"
-   windows during the catch-up, runs a few console commands (`coc`, `cow`, `positioncell`, the calm commands),
+   windows during the catch-up, runs a few console commands (the calm commands, and `coc`/`cow`/`positioncell` when
+   OblivionMP's own teleport is switched off),
    plays the watchers' voices, looks up the game's text and tells the server which of the remaster's screens is
    open (lockpicking, pickpocketing, bartering).
 

@@ -52,10 +52,15 @@ in game yet. What's to know about 1.3:
   while its door is unlocked. The 0.10.4 setting that moved shopkeepers back to their counter is gone: 1.3 does it.
 * **Back where you left uses spawn points.** OblivionMP 1.3 doesn't keep where a character stood: without help, every
   join starts at the world save's spot, which is the prison cell with the mod's start save. The mod gives each
-  player a spawn point where they last stood on the ground, so OblivionMP starts them there, and only falls back to
-  the console trip (`coc`, behind the travel screen) when that didn't happen, as on a first join after the upgrade.
-  A spawn point also applies after a rebirth: you get up where you last stood, and the mod then takes you to the
-  party as before.
+  player a spawn point where they last stood on the ground, so OblivionMP starts them there, and only teleports them
+  (behind the travel screen) when that didn't happen, as on a first join after the upgrade. A spawn point also
+  applies after a rebirth: you get up where you last stood, and the mod then takes you to the party as before.
+* **Trips use OblivionMP's own teleport** (since 0.11.1): back where you left, `/coop goto` and Alt+O, Alt+Y to a
+  conversation, back to the party after dying, and a new character's trip to the sewer exit. It works for any
+  building or world space, with no console command and no add-on, so the occasional crash when the add-on ran `coc`
+  is gone with it. Every teleport goes through a loading screen, even a short hop in the same place. If a teleport
+  hasn't arrived after 30 seconds, the mod tries the console way for that trip. Untested in game so far: if trips
+  misbehave, the host can untick **Travel with OblivionMP's teleport** on the web page to go back to the console.
 * **Waiting and sleeping go through a vote** (since 0.10.1). OblivionMP keeps one clock for the whole server and
   turns waiting off out of the box. The mod turns the wait menu back on and asks the other players before the clock
   moves ([how it plays](USING.md#how-it-plays)). Under OblivionMP your character never really sleeps: the clock jumps
@@ -158,9 +163,9 @@ OblivionMP 1.1 changed how the game runs, and 1.2 and 1.3 work the same way:
 * **Letting watchers walk around** during someone's conversation ("Freeze watchers: Nobody") hasn't been tested
   much. NPCs near the walker may stand still or jump into place. Reports welcome.
 * **The compass may disappear** while a co-op banner or overlay is on screen.
-* **Travelling to a conversation (Alt+Y) or to a teammate (`/coop goto`, Alt+O)** into another building or world space relies on the add-on running the
-  console's `coc` or `cow` command. You arrive on a spot the talker walked through a moment ago, or a step beside
-  them, which in a tight room can be against a wall.
+* **Travelling to a conversation (Alt+Y) or to a teammate (`/coop goto`, Alt+O)** uses OblivionMP's teleport (with
+  "Travel with OblivionMP's teleport" off: the add-on's `coc` or `cow`). You arrive on a spot the talker walked
+  through a moment ago, or a step beside them, which in a tight room can be against a wall.
 
 ## Party
 
@@ -175,8 +180,7 @@ OblivionMP 1.1 changed how the game runs, and 1.2 and 1.3 work the same way:
   players there instead: a fight further away needs `/coop calm all`.
 * **Followers and companions** aren't shared or synced (OblivionMP's SDK doesn't give mods a way to yet).
 * **Getting back up reloads your character.** OblivionMP brings a dead player back with its "rebirth", which
-  reloads you. The mod then takes you back to the party (through the add-on's `coc`/`cow` when that's another
-  building or city), so it takes a load or two, behind a black screen. On OblivionMP 1.1 that reload often didn't
+  reloads you. The mod then teleports you back to the party, so it takes a load or two, behind a black screen. On OblivionMP 1.1 that reload often didn't
   run and you needed a rejoin; 1.2 fixed it. If "Still on the ground? Quit and rejoin" still shows, rejoin
   and please report it.
 * **OblivionMP brings you back by itself.** After some seconds down (about 10 to 25 in our tests on 1.0 and 1.1), OblivionMP's
@@ -188,8 +192,9 @@ OblivionMP 1.1 changed how the game runs, and 1.2 and 1.3 work the same way:
 ## Back where you left
 
 * On OblivionMP 1.3 the server usually starts you on your spot already (a spawn point, see
-  [OblivionMP 1.3](#oblivionmp-13)), and none of the console trips below are needed. They're still the way back on
-  the first join after moving to 1.3, and whenever the spawn point didn't take.
+  [OblivionMP 1.3](#oblivionmp-13)); when it doesn't, OblivionMP's teleport takes you there. The notes below are
+  about the console way, which the mod only uses when "Travel with OblivionMP's teleport" is off or a teleport
+  didn't arrive.
 * Going back **inside a building** relies on the `CoopQuestSyncUI` add-on running the console's `positioncell` or
   `coc` command. If that fails, you come back outside, by the door.
 * **The game occasionally crashes when the add-on runs `coc`**, mostly right after a join. The crash is inside
@@ -217,7 +222,8 @@ These come from OblivionMP itself, not the mod; they're listed so you don't chas
 * **OblivionMP gets a dead player up by itself** after some seconds (see Party, above).
 * **Paying a fine to a guard can move you** somewhere else. The mod doesn't move you there (its logs show nothing at
   that moment); it comes from OblivionMP.
-* **A console command (`coc`) occasionally crashes the game** (see Back where you left, above).
+* **A console command (`coc`) occasionally crashes the game** (see Back where you left, above). Since 0.11.1 the
+  mod's trips use OblivionMP's teleport instead, unless the host switched it off.
 * **A reload with the chat (K) open** can leave the chat stuck until you restart the game. The mod's own trips wait
   until the chat is closed.
 * **After a rebirth**, ReadyM lists for 1.3 that a player may become invisible to the others, custom spells are

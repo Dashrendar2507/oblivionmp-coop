@@ -2,6 +2,8 @@ using System.Numerics;
 using Microsoft.Extensions.Logging;
 using OblivionMP.SDK.Common;
 using OblivionMP.SDK.Common.Archetypes;
+using OblivionMP.SDK.Common.Events;
+using ReadyM.SDK.Events;
 using OblivionMP.SDK.Serverside.World;
 using ReadyM.Api.Idents;
 using ReadyM.SDK.Server.Events;
@@ -45,7 +47,7 @@ public sealed class ReturnSpot
 /// </summary>
 [Service]
 public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents events, QuestTokenSync sync, GameData data,
-    CoopRpc rpc, QuestSyncConfig config, SpawnPoints spawnPoints, ILogger logger)
+    CoopRpc rpc, QuestSyncConfig config, SpawnPoints spawnPoints, INetworkedEvents netEvents, ILogger logger)
 {
     /// <summary>How long a player stays in an area before they are moved: the game must have finished loading it.</summary>
     private const float SettleSeconds = 4f;
@@ -58,6 +60,9 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
     /// <summary>How long to wait for the game to take the player into the building. Longer than the add-on may hold a
     /// command back (30 s, while the join's quest catch-up or a menu runs), or the server gave up before the trip.</summary>
     private const float CellTimeoutSeconds = 45f;
+    /// <summary>OblivionMP's teleport hasn't brought them to the area after this long: the console instead, for this
+    /// trip. A teleport asked for during a load runs after it, so this leaves room for one slow load.</summary>
+    private const float SdkTimeoutSeconds = 30f;
     /// <summary>No sign of a positioncell trip after this long: coc instead, for this trip only. Longer than the add-on's
     /// 30 s hold, so the positioncell has run by then: 0.6.6's 15 s sent a coc while it still waited (a second console
     /// move right behind the first), and then used coc for every later trip until the server restarted.</summary>
@@ -137,6 +142,8 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
         public string? AnchorArea;
         public Vector3 AnchorPos;
         public bool AnchorChecked;
+        /// <summary>The trip under way is OblivionMP's own teleport (<see cref="Teleport"/>), not the console.</summary>
+        public bool ViaSdk;
     }
 
     /// <summary>A player who travelled to a teammate has arrived next to them.</summary>
@@ -266,6 +273,16 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
                     else
                         Place(main, name, s, going, going.Cell is null ? "back where you left" : "back inside");
                 }
+                else if (s.ViaSdk && _clock - s.GoingSince > SdkTimeoutSeconds)
+                {
+                    s.ViaSdk = false;
+                    s.Going = null;
+                    logger.LogWarning("[QuestSync] {Player}: OblivionMP's teleport didn't take them to {Place} in {Seconds} s; trying the console.",
+                        name, going.Cell ?? going.Area, SdkTimeoutSeconds);
+                    GoTo(main, name, area, s, going, console: true);
+                    if (s.Going is null && !s.Resolved)
+                        s.Resolved = true;
+                }
                 else if (s.Direct && going.Cell is { } door && area != going.Area && _clock - s.GoingSince > DirectTimeoutSeconds)
                 {
                     s.Direct = false;
@@ -277,8 +294,11 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
                 else if (_clock - s.GoingSince > CellTimeoutSeconds)
                 {
                     s.Going = null;
-                    logger.LogWarning("[QuestSync] {Player}: the game didn't take them to {Place} (is the CoopQuestSyncUI add-on installed? see UE4SS.log).",
+                    logger.LogWarning(s.ViaSdk
+                        ? "[QuestSync] {Player}: OblivionMP's teleport didn't take them to {Place}, and the console can't go there."
+                        : "[QuestSync] {Player}: the game didn't take them to {Place} (is the CoopQuestSyncUI add-on installed? see UE4SS.log).",
                         name, going.Cell ?? going.Area);
+                    s.ViaSdk = false;
                     if (s.Joining is not null)
                     {
                         s.Joining = null;
@@ -332,12 +352,25 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
     }
 
     /// <summary>Starts bringing a player to <paramref name="spot"/>: a position write, or the console's coc first.</summary>
-    private void GoTo(MainCharacter main, string name, string area, Session s, ReturnSpot spot)
+    private void GoTo(MainCharacter main, string name, string area, Session s, ReturnSpot spot, bool console = false)
     {
         Fix(spot);
+        s.ViaSdk = false;
         if (spot.Area == area)
         {
             Place(main, name, s, spot, "back where you left");
+            return;
+        }
+        if (!console && Teleport(main, spot))
+        {
+            s.Going = spot;
+            s.GoingSince = _clock;
+            s.ViaSdk = true;
+            s.Direct = false;
+            s.Target = null;
+            ScreenForMove(main.PlayerId, s);
+            logger.LogInformation("[QuestSync] {Player} {Why} {Place}: OblivionMP teleports them there.",
+                name, s.Joining is null ? "left in" : "travels to", spot.Cell ?? spot.Area);
             return;
         }
         if (spot.Cell is { } cell)
@@ -520,6 +553,8 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
     /// </summary>
     private bool Move(MainCharacter main, ReturnSpot spot)
     {
+        if (Teleport(main, spot))
+            return true;
         if (spot.Cell is { } cell && GameData.IsInterior(spot.Area))
         {
             rpc.SendGoToCell(main.PlayerId, $"{cell} {GameXyz(spot)}");
@@ -533,6 +568,25 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
         main.Position = spot.Position;
         main.Rotation = spot.Yaw;
         return false;
+    }
+
+    /// <summary>
+    /// Moves the player with OblivionMP 1.3's own teleport (a <c>PlayerTeleportEvent</c>): any area, inside or out,
+    /// through a loading screen, with no console and no add-on. False when the setting "Travel with OblivionMP's
+    /// teleport" is off, or the server has no player entity for them: the console does it then.
+    /// </summary>
+    private bool Teleport(MainCharacter main, ReturnSpot spot)
+    {
+        if (!sync.Settings.SdkTeleport || !entities.TryLookup(main.PlayerId, out Player player))
+            return false;
+        netEvents.Raise(new PlayerTeleportEvent
+        {
+            Player = player,
+            Area = new AreaId(spot.Area),
+            Position = spot.Position,
+            Rotation = spot.Yaw,
+        });
+        return true;
     }
 
     /// <summary>An outdoor spot for <c>player.positionworld</c>: "world x y z" in the game's units.</summary>
@@ -604,9 +658,10 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
         var here = GameData.AreaKey(areaId);
         if (spot.Area == here && Vector3.Distance(main.Position, spot.Position) <= NearMax)
             return $"You are already next to {them}.";
-        if (GameData.IsInterior(spot.Area) && spot.Cell is null)
+        var sdk = sync.Settings.SdkTeleport;
+        if (!sdk && GameData.IsInterior(spot.Area) && spot.Cell is null)
             return $"{them} is in a place that isn't in the mod's table of interiors, so you can't travel there.";
-        if (spot.Area != here && spot.Cell is null && WorldPlace(spot) is null)
+        if (!sdk && spot.Area != here && spot.Cell is null && WorldPlace(spot) is null)
             return $"{them} is somewhere the mod can't send you.";
         var name = sync.Nickname(who);
         if (!_sessions.TryGetValue(who, out var s))
@@ -731,11 +786,11 @@ public sealed partial class ReturnOnJoin(IEntities entities, IServerEvents event
             GoTo(main, name, here, s, spot);
             return "You are in the same place as that spot: moved you onto it.";
         }
-        if (GameData.IsInterior(spot.Area) && spot.Cell is null)
+        if (!sync.Settings.SdkTeleport && GameData.IsInterior(spot.Area) && spot.Cell is null)
             return $"That spot is in {spot.Area}, which isn't in the table of interiors, so I can't take you there.";
         GoTo(main, name, here, s, spot);
         return s.Going is not null
-            ? $"Asking your game to go into {spot.Cell} (the add-on runs: coc {spot.Cell})..."
+            ? s.ViaSdk ? $"OblivionMP teleports you to {spot.Cell ?? spot.Area}..." : $"Asking your game to go into {spot.Cell ?? spot.Area} (through the add-on)..."
             : $"That spot is in {spot.Area} and you are in {here}: the server can't take you there.";
     }
 

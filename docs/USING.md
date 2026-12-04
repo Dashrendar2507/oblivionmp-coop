@@ -68,8 +68,8 @@ with an R in them while you're down (see [Death](#how-it-plays) below).
   With "Start in the prison" off, every new character is OblivionMP's own ready-made one: "Danmer", just out of the
   sewers near the Aleswell inn, with gear, gold and a few quest stages. About 8 seconds after such a character is in
   the world, the mod empties their bag except for a starter kit, takes them to the sewer exit, and opens the race
-  menu, then class, then birthsign; a chat line says "Welcome! Make your character...". Without the CoopQuestSyncUI
-  add-on the trip can't happen, and the menus open where they are after 60 seconds. That character's quest stages
+  menu, then class, then birthsign; a chat line says "Welcome! Make your character...". If the trip can't happen,
+  the menus open where they are after 60 seconds. That character's quest stages
   (Deliver the Amulet, the Knights of the Nine prophet, MS47...) are never shared with the party or announced.
 
   Either way, a new character isn't taken back to where their nickname last played. "New" means the server has no
@@ -125,7 +125,7 @@ reaches the stage always gets everything. These switches decide what everyone el
 | Show others' conversations to | Everyone | Everyone, same area only, or off. |
 | Watchers follow a conversation | Automatically | Or "when they press the follow key": a banner says who is talking and you choose. |
 | Watchers hear the voices | On | The NPC's voice with each line, from nowhere, while listening in. Needs the CoopQuestSyncUI add-on. |
-| Travel to a conversation | On | The join key (Alt+Y) takes a player to whoever is talking. Into another building or city, it needs the CoopQuestSyncUI add-on. |
+| Travel to a conversation | On | The join key (Alt+Y) takes a player to whoever is talking, into another building or city too. |
 | Freeze watchers | Same area | Same area, everyone, or nobody. Players in combat are never frozen. |
 | Share rewards handed out in conversation | On | Gold or items a line gives. Not trades. |
 | Share quest items | Off | Keys, letters... picked up by one player go to everyone. |
@@ -138,8 +138,9 @@ reaches the stage always gets everything. These switches decide what everyone el
 | Seconds before respawning | 60 | How long a downed player waits for a revive. |
 | Revive distance | 400 cm | About four metres. |
 | Put players back where they left | On | On join. On OblivionMP 1.3 the server starts each player where they last stood (a spawn point); off, everyone starts where OblivionMP's world save puts them. |
+| Travel with OblivionMP's teleport | On | Every trip the mod makes (back where you left, `/coop goto`, Alt+O, Alt+Y, back to the party after dying, to the sewer exit) uses OblivionMP 1.3's own teleport, into any building or world space. Off: through the game's console (`coc`, `cow`, `positioncell`), which needs the CoopQuestSyncUI add-on, as before 0.11.1. |
 | Black screen while travelling | On | Hides the jumps while a player is put back where they left, or travels to a teammate. |
-| Travel to teammates any time | On | `/coop goto <name>` and Alt+O. Into another building or city, it needs the CoopQuestSyncUI add-on. |
+| Travel to teammates any time | On | `/coop goto <name>` and Alt+O, into another building or city too. |
 | Seconds between trips | 60 | Per player, for `/coop goto` and Alt+O. 0 means no wait. |
 | No trips during a fight | On | A player in combat can't use `/coop goto`. |
 | Keys | U, Y, H, G, O | The letters for Alt+U, Alt+Y, Alt+H, Alt+G, Alt+O. |
@@ -156,7 +157,7 @@ reaches the stage always gets everything. These switches decide what everyone el
 | --- | --- | --- |
 | Start in the prison | On | Each time the server starts, put the mod's prison-cell save in the server's `modloader` folder, so new characters start in the prison. OblivionMP's own save is kept as `<server folder>\coop-quest-sync-original-world.sav`. Off puts it back. Takes effect at the next server start; players' games get the new save on their next join. |
 | Set up new characters | On | For OblivionMP's own ready-made character ("Start in the prison" off): empty the bag down to the starter kit, open the race, class and birthsign menus, and keep that character's quest stages out of the party's progress. |
-| New characters start at the sewer exit | On | With "Set up new characters": take the character to the sewer exit (just inside the sewer gate) before the character menus open. Needs the CoopQuestSyncUI add-on. |
+| New characters start at the sewer exit | On | With "Set up new characters": take the character to the sewer exit (just inside the sewer gate) before the character menus open. |
 | Starter kit | On | Iron shortsword and bow, 25 arrows, 5 lockpicks, 3 healing potions, a torch, leather cuirass and boots. Off: the bag stays empty. config.json `StarterKitItems` changes it. |
 | Prison or sewer start | Ask | With the prison start. Ask: the game's window offers the prison intro or the sewer exit. Sewer exit: always skip the intro. Game's own: no window, the intro plays as in a new game. With OblivionMP's own start save nothing is asked. A server whose settings were saved before 0.8.0 keeps "Game's own": switch it to Ask. |
 | Offer the prison intro | Fresh world | With the prison start. Fresh world: until someone has played the intro and left the sewers (a new server world resets it). Always: for testing. Never. |

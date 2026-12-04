@@ -22,6 +22,8 @@ Some things we couldn't test ourselves yet, mostly because they need two or more
   some Market District doors don't, which ReadyM is fixing)?
 * **Back where you left on 1.3.** Leave the server somewhere, inside a building too, and join again: do you load in
   right there, without the travel screen? (The first join after the upgrade still uses the travel screen.)
+* **Travel on 1.3** (OblivionMP's teleport): `/coop goto`, Alt+O and Alt+Y into another building and another city,
+  and Alt+G after dying. Do you arrive next to your teammate? Does the server log say "trying the console"?
 * **The load-order message.** With ReadyM Launcher 0.34.1 or later, do you still see "Your plugin load order differs
   from the server's" when you join?
 * **Travel to a teammate** (`/coop goto <name>`, **Alt+O**), and to a conversation (**Alt+Y**): into a building,
@@ -89,7 +91,7 @@ This is the game-side log, including our add-on's `[CoopQuestSyncUI]` lines.
 ### Versions and load order
 
 * **Mod version** (on the server): the `"version"` line in `<server folder>\mods\CoopQuestSync\manifest.json`
-  (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.11.0.zip`.
+  (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.11.1.zip`.
 * **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.3.0`, or
   the SDK version in the server log's list of mods.
 * **Load order** (on each player's PC): attach your `Plugins.txt` from

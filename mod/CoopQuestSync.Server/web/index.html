@@ -305,8 +305,9 @@ function renderSettings() {
   <div class="sgroup"><h3>Party</h3>
     ${srow("When a player dies", "The revive key brings back a downed teammate next to you; the respawn key respawns.", sel("death", choices.death, st.death))}
     ${srow("Seconds before respawning", "", num("reviveSeconds", st.reviveSeconds))}
-    ${srow("Put players back where they left", "When they join. Outdoors: the same spot. Inside a building: back inside (needs the add-on).", chk("returnOnJoin", st.returnOnJoin))}
+    ${srow("Put players back where they left", "When they join: the same spot, inside buildings too.", chk("returnOnJoin", st.returnOnJoin))}
     ${srow("Black screen while travelling", "Hides the jumps while a player is put back where they left, or travels to a teammate.", chk("travelScreen", st.travelScreen))}
+    ${srow("Travel with OblivionMP's teleport", "On: OblivionMP moves players itself (back where they left, to a teammate, after dying). Off: through the game's console and the add-on, as before 0.11.1.", chk("sdkTeleport", st.sdkTeleport))}
     ${srow("Travel to teammates any time", "/coop goto <name> or the goto key, into their building or city too (needs the add-on). A player can type /coop goto lock so others must ask first.", chk("teleportAnytime", st.teleportAnytime))}
     ${srow("Seconds between trips", "Per player, for /coop goto and the goto key. 0: no wait.", num("teleportCooldown", st.teleportCooldown))}
     ${srow("No trips during a fight", "The traveller can't use /coop goto while in combat.", chk("teleportNotInCombat", st.teleportNotInCombat))}
