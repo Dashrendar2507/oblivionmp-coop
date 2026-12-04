@@ -35,35 +35,48 @@ names worked out from the game's ids.
 * The web page shows one language (`"Language"` in config.json, English by default, or the first one learned).
 * Only English has been tried so far.
 
-## OblivionMP 1.2
+## OblivionMP 1.3
 
-Versions 0.10.0 and later are built for OblivionMP 1.2.0 (SDK 1.2.0) and don't load on 1.1; testers have played
-them on 1.2 since 0.10.2. OblivionMP 1.2 fixed its rebirth, so getting back up after dying no longer needs a rejoin
-the way it did on 1.1. What's still to know about 1.2:
+Versions 0.11.0 and later are built for OblivionMP 1.3.0 (SDK 1.3.0) and don't load on 1.2. They haven't been played
+in game yet. What's to know about 1.3:
 
-* **Waiting and sleeping go through a vote** (since 0.10.1). OblivionMP 1.2 keeps one clock for the whole server and
+* **Buying from NPCs doesn't work on 1.3.0** (OblivionMP). The item you bought doesn't reach your inventory, and the
+  others still see it in the merchant's stock. ReadyM is fixing it in a 1.3.x hotfix. Selling isn't listed.
+* **Some shop doors don't lock at night on 1.3.0** (OblivionMP), in the Market District for example; the same hotfix
+  fixes it. The mod treats a shop as open while its street door is unlocked, so until then those shops stay open at
+  night too: no trespassing there.
+* **Shops follow their shopkeepers again.** OblivionMP 1.3 runs NPCs' daily schedules even while no player is near:
+  shopkeepers unlock their door in the morning and lock it at night, the way the single-player game does. The mod
+  still follows the door (open door, no trespassing; locked door, the shop is closed), so you can't be caught
+  trespassing in a shop that closes while you're inside, and a few trainers who work from home have their house open
+  while its door is unlocked. The 0.10.4 setting that moved shopkeepers back to their counter is gone: 1.3 does it.
+* **Back where you left uses spawn points.** OblivionMP 1.3 doesn't keep where a character stood: without help, every
+  join starts at the world save's spot, which is the prison cell with the mod's start save. The mod gives each
+  player a spawn point where they last stood on the ground, so OblivionMP starts them there, and only teleports them
+  (behind the travel screen) when that didn't happen, as on a first join after the upgrade. A spawn point also
+  applies after a rebirth: you get up where you last stood, and the mod then takes you to the party as before.
+* **Trips use OblivionMP's own teleport** (since 0.11.1): back where you left, `/coop goto` and Alt+O, Alt+Y to a
+  conversation, back to the party after dying, and a new character's trip to the sewer exit. It works for any
+  building or world space, with no console command and no add-on, so the occasional crash when the add-on ran `coc`
+  is gone with it. Every teleport goes through a loading screen, even a short hop in the same place. If a teleport
+  hasn't arrived after 30 seconds, the mod tries the console way for that trip. Untested in game so far: if trips
+  misbehave, the host can untick **Travel with OblivionMP's teleport** on the web page to go back to the console.
+* **Waiting and sleeping go through a vote** (since 0.10.1). OblivionMP keeps one clock for the whole server and
   turns waiting off out of the box. The mod turns the wait menu back on and asks the other players before the clock
   moves ([how it plays](USING.md#how-it-plays)). Under OblivionMP your character never really sleeps: the clock jumps
   forward instead. So quests that start *while* you sleep, like the Dark Brotherhood's invitation after your first
   murder, may not start. Untested so far; please report what happens. To show the wait menu the mod uses a part of
-  OblivionMP that isn't meant for mods. If a later OblivionMP changes it, the menu stays hidden and the player's
-  log says "Could not show the wait menu": the host then sets `"HideWaitMenu": false` in
+  OblivionMP that isn't meant for mods (it's still there in 1.3). If a later OblivionMP changes it, the menu stays
+  hidden and the player's log says "Could not show the wait menu": the host then sets `"HideWaitMenu": false` in
   `<server folder>\mods\OblivionMp.Sdk\client\config.json`, and the vote works again.
-* **Shops are open while their street door is** (since 0.10.3). OblivionMP's server opens and locks shop doors on
-  one schedule for everyone (10:00 to 22:00 by default, in
-  `<server folder>\mods\OblivionMp.SeedLoader\server\config.json`), not on each shopkeeper's own hours. The mod
-  follows the door: open door, no trespassing; locked door, the shop is closed. So you can't be caught trespassing in
-  a shop that closes while you're inside, and a few trainers who work from home have their house open while its
-  door is unlocked.
-* **NPCs don't follow their daily schedule while nobody is near** (OblivionMP). Shopkeepers stay behind the counter
-  all night, and an NPC stays wherever a player's game last saw them. Since 0.10.4 the mod puts sellers back at their
-  counter while their shop is open ("Shopkeepers at their counter" on the page), so a shop never stands empty in the
-  day. It moves them the way OblivionMP moves an NPC through a door, which isn't a documented part of the SDK: if a
-  shopkeeper still doesn't show up, the server log says "didn't reach". Not tested in game yet.
+* **OblivionMP 1.3 loads cells only while a player is in them.** The mod's world sync (scripted deaths, quest NPCs,
+  gates, dead bodies) was written when the server kept every cell it had seen. It should work the same, as each of
+  them happens where a player is, but it hasn't been tried on 1.3: please report an NPC who comes back to life, or a
+  quest NPC missing for one player.
 
 ## How OblivionMP shares the game
 
-OblivionMP 1.1 changed how the game runs, and 1.2 works the same way:
+OblivionMP 1.1 changed how the game runs, and 1.2 and 1.3 work the same way:
 
 * **The game's own scripts are shared by OblivionMP.** By default, OblivionMP replays conversation result scripts,
   scripted activations (levers, buttons), triggers and message-box buttons on nearby players' games. With the mod's
@@ -150,9 +163,9 @@ OblivionMP 1.1 changed how the game runs, and 1.2 works the same way:
 * **Letting watchers walk around** during someone's conversation ("Freeze watchers: Nobody") hasn't been tested
   much. NPCs near the walker may stand still or jump into place. Reports welcome.
 * **The compass may disappear** while a co-op banner or overlay is on screen.
-* **Travelling to a conversation (Alt+Y) or to a teammate (`/coop goto`, Alt+O)** into another building or world space relies on the add-on running the
-  console's `coc` or `cow` command. You arrive on a spot the talker walked through a moment ago, or a step beside
-  them, which in a tight room can be against a wall.
+* **Travelling to a conversation (Alt+Y) or to a teammate (`/coop goto`, Alt+O)** uses OblivionMP's teleport (with
+  "Travel with OblivionMP's teleport" off: the add-on's `coc` or `cow`). You arrive on a spot the talker walked
+  through a moment ago, or a step beside them, which in a tight room can be against a wall.
 
 ## Party
 
@@ -167,9 +180,8 @@ OblivionMP 1.1 changed how the game runs, and 1.2 works the same way:
   players there instead: a fight further away needs `/coop calm all`.
 * **Followers and companions** aren't shared or synced (OblivionMP's SDK doesn't give mods a way to yet).
 * **Getting back up reloads your character.** OblivionMP brings a dead player back with its "rebirth", which
-  reloads you. The mod then takes you back to the party (through the add-on's `coc`/`cow` when that's another
-  building or city), so it takes a load or two, behind a black screen. On OblivionMP 1.1 that reload often didn't
-  run and you needed a rejoin; 1.2 fixed it. If "Still on the ground? Quit and rejoin" still shows on 1.2, rejoin
+  reloads you. The mod then teleports you back to the party, so it takes a load or two, behind a black screen. On OblivionMP 1.1 that reload often didn't
+  run and you needed a rejoin; 1.2 fixed it. If "Still on the ground? Quit and rejoin" still shows, rejoin
   and please report it.
 * **OblivionMP brings you back by itself.** After some seconds down (about 10 to 25 in our tests on 1.0 and 1.1), OblivionMP's
   own rebirth gets you up whether or not a teammate is coming, and **R** does it at once. The mod treats both as a
@@ -179,6 +191,10 @@ OblivionMP 1.1 changed how the game runs, and 1.2 works the same way:
 
 ## Back where you left
 
+* On OblivionMP 1.3 the server usually starts you on your spot already (a spawn point, see
+  [OblivionMP 1.3](#oblivionmp-13)); when it doesn't, OblivionMP's teleport takes you there. The notes below are
+  about the console way, which the mod only uses when "Travel with OblivionMP's teleport" is off or a teleport
+  didn't arrive.
 * Going back **inside a building** relies on the `CoopQuestSyncUI` add-on running the console's `positioncell` or
   `coc` command. If that fails, you come back outside, by the door.
 * **The game occasionally crashes when the add-on runs `coc`**, mostly right after a join. The crash is inside
@@ -206,10 +222,11 @@ These come from OblivionMP itself, not the mod; they're listed so you don't chas
 * **OblivionMP gets a dead player up by itself** after some seconds (see Party, above).
 * **Paying a fine to a guard can move you** somewhere else. The mod doesn't move you there (its logs show nothing at
   that moment); it comes from OblivionMP.
-* **A console command (`coc`) occasionally crashes the game** (see Back where you left, above).
+* **A console command (`coc`) occasionally crashes the game** (see Back where you left, above). Since 0.11.1 the
+  mod's trips use OblivionMP's teleport instead, unless the host switched it off.
 * **A reload with the chat (K) open** can leave the chat stuck until you restart the game. The mod's own trips wait
   until the chat is closed.
-* **After a rebirth**, ReadyM lists for 1.2 that a player may become invisible to the others, custom spells are
+* **After a rebirth**, ReadyM lists for 1.3 that a player may become invisible to the others, custom spells are
   lost, and a bound weapon or armour conjured before it stays on for good. The mod's revive and respawn go through
   that rebirth. See [OblivionMP's known issues](https://docs.ready.mp/oblivion-mp/docs/known-issues).
 * **"Multiple entities mapped to the same game object"** errors flooding UE4SS.log: the server ended up with two

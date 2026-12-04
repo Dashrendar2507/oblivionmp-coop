@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.11.1 (test build)
+
+* **Trips use OblivionMP's own teleport.** Back where you left, `/coop goto` and Alt+O, Alt+Y to a conversation,
+  back to the party after dying, and a new character's trip to the sewer exit now go through OblivionMP 1.3's
+  teleport instead of the game's console (`coc`, `cow`, `positioncell` run by the add-on). It reaches any building
+  or world space, including interiors missing from the mod's table, and no longer risks the console crash. If a
+  teleport hasn't arrived after 30 seconds, that trip falls back to the console. New setting on the page, "Travel
+  with OblivionMP's teleport" (on); off goes back to the console for every trip.
+
+## 0.11.0 (test build)
+
+* **Built for OblivionMP 1.3.0** (SDK 1.3.0). It doesn't load on OblivionMP 1.2; 0.10.4 stays the version for 1.2.
+  OblivionMP 1.3 names each area with its dimension (a copy of the world); the mod plays in the main world and keeps
+  to it.
+* **Back where you left, straight away.** OblivionMP 1.3 can start a character at a spawn point of the server's
+  choosing. The mod keeps each player's spawn point where they last stood on the ground, so a player who joins again
+  loads in right there, inside buildings too, instead of in the prison cell followed by a console trip behind the
+  travel screen. The console trip stays for a first join after the upgrade, or when the spawn point didn't take. Off
+  with "Put players back where they left". Not while a new character is still in the intro.
+* **Shopkeepers keep their own hours again.** OblivionMP 1.3 runs NPCs' daily schedules even while nobody is near:
+  shopkeepers open their door in the morning and lock it at night. So 0.10.4's "Shopkeepers at their counter", which
+  moved sellers back to the counter through a part of OblivionMP that isn't meant for mods, is gone (it would fight
+  1.3's own schedules). Shops are still open while their street door is unlocked, so nobody is trespassing in an
+  open shop.
+* **Docs**: moving a server from OblivionMP 1.2 to 1.3 (INSTALL.md), the 1.3.0 problems ReadyM's hotfix will fix
+  (buying from NPCs, Market District doors that don't lock at night), and the tests that matter on 1.3.
+
 ## Docs after 0.10.4
 
 * **The docs catch up with OblivionMP 1.2.** The known issues no longer list the 1.1 rebirth that needed a rejoin
