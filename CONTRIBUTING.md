@@ -18,8 +18,8 @@ Some things we couldn't test ourselves yet, mostly because they need two or more
 * **Closing an Oblivion gate with two players.** One takes the sigil stone: is the other, inside the realm or
   outside near the gate, sent out or shown the gate closing too?
 * **Shops by day and night.** Go into a shop in the day, especially in the Imperial City Market District: is the
-  seller behind the counter, and does nobody call it trespassing? Does the door lock at night (on OblivionMP 1.3.0,
-  some Market District doors don't, which ReadyM is fixing)?
+  seller behind the counter, and does nobody call it trespassing? Does the door lock at night (on OblivionMP 1.3,
+  some Market District doors don't; that's OblivionMP's)? And can you buy something (on 1.3.1)?
 * **Back where you left on 1.3.** Leave the server somewhere, inside a building too, and join again: do you load in
   right there, without the travel screen? (The first join after the upgrade still uses the travel screen.)
 * **Travel on 1.3** (OblivionMP's teleport): `/coop goto`, Alt+O and Alt+Y into another building and another city,
@@ -92,7 +92,7 @@ This is the game-side log, including our add-on's `[CoopQuestSyncUI]` lines.
 
 * **Mod version** (on the server): the `"version"` line in `<server folder>\mods\CoopQuestSync\manifest.json`
   (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.11.1.zip`.
-* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.3.0`, or
+* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.3.1`, or
   the SDK version in the server log's list of mods.
 * **Load order** (on each player's PC): attach your `Plugins.txt` from
   `<game folder>\OblivionRemastered\Content\Dev\ObvData\Data\`.

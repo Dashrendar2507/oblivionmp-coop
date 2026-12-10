@@ -104,7 +104,7 @@ file whether it's on the server or on the player's PC.
    that, nothing else to do.
 
 **Requirements:** Oblivion Remastered with all its official plugins (see [known issues](docs/KNOWN-ISSUES.md)), the
-ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.3.0 server** with the mods it ships with (the Chat mod is
+ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.3.1 server** (1.3.0 works too) with the mods it ships with (the Chat mod is
 required). Version 0.11.0 and later are built for OblivionMP 1.3 and don't load on 1.2; versions 0.10.0 to 0.10.4 are
 for 1.2, and 0.8.0 to 0.9.10 for 1.1 ([which version for which server](docs/INSTALL.md#what-you-need)).
 
@@ -116,8 +116,8 @@ The important ones (full list in [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)):
   players' games, so a quest stage or a reward may arrive twice. Please report it if you see it.
 * **Waiting and sleeping go through a party vote**, and the clock jumps forward instead of your character really
   sleeping, so quests that start while you sleep may not start ([details](docs/KNOWN-ISSUES.md#oblivionmp-13)).
-* **OblivionMP 1.3.0 can't sell you anything**: buying from an NPC doesn't reach your inventory, and some shop doors
-  (in the Market District, for example) don't lock at night. ReadyM is fixing both in a 1.3.x hotfix
+* **Some shop doors don't lock at night** under OblivionMP 1.3 (in the Market District, for example), so those
+  shops stay open at night too. On 1.3.0 buying from NPCs didn't work either: use OblivionMP 1.3.1, which fixes it
   ([details](docs/KNOWN-ISSUES.md#oblivionmp-13)).
 * **OblivionMP's own issues** you'll probably meet: the game can crash when you quit; **R** is OblivionMP's
   "rebirth" and fires even while you type in the chat; OblivionMP brings a dead player back by itself after some

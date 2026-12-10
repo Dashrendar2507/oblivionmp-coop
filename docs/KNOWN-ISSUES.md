@@ -37,14 +37,15 @@ names worked out from the game's ids.
 
 ## OblivionMP 1.3
 
-Versions 0.11.0 and later are built for OblivionMP 1.3.0 (SDK 1.3.0) and don't load on 1.2. They haven't been played
-in game yet. What's to know about 1.3:
+Versions 0.11.0 and later are built for OblivionMP SDK 1.3.0 and run on OblivionMP 1.3.0 and 1.3.1 (the SDK didn't
+change in 1.3.1); they don't load on 1.2. They haven't been played in game yet. What's to know about 1.3:
 
-* **Buying from NPCs doesn't work on 1.3.0** (OblivionMP). The item you bought doesn't reach your inventory, and the
-  others still see it in the merchant's stock. ReadyM is fixing it in a 1.3.x hotfix. Selling isn't listed.
-* **Some shop doors don't lock at night on 1.3.0** (OblivionMP), in the Market District for example; the same hotfix
-  fixes it. The mod treats a shop as open while its street door is unlocked, so until then those shops stay open at
-  night too: no trespassing there.
+* **Use OblivionMP 1.3.1.** On 1.3.0, buying from NPCs doesn't work (the item never reaches your inventory, and the
+  others still see it in the merchant's stock); 1.3.1 fixes it, along with NPCs that wouldn't follow you through a
+  door and three crashes.
+* **Some shop doors don't lock at night** (OblivionMP, still listed on 1.3.1), in the Market District for example.
+  The mod treats a shop as open while its street door is unlocked, so those shops stay open at night too: no
+  trespassing there.
 * **Shops follow their shopkeepers again.** OblivionMP 1.3 runs NPCs' daily schedules even while no player is near:
   shopkeepers unlock their door in the morning and lock it at night, the way the single-player game does. The mod
   still follows the door (open door, no trespassing; locked door, the shop is closed), so you can't be caught

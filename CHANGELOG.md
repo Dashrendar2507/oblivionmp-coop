@@ -2,6 +2,8 @@
 
 ## 0.11.1 (test build)
 
+* **Runs on OblivionMP 1.3.1** too (no rebuild: 1.3.1 keeps the 1.3.0 SDK). The docs now recommend 1.3.1, which
+  fixes buying from NPCs, and INSTALL.md has the 1.3.0 to 1.3.1 steps.
 * **Trips use OblivionMP's own teleport.** Back where you left, `/coop goto` and Alt+O, Alt+Y to a conversation,
   back to the party after dying, and a new character's trip to the sewer exit now go through OblivionMP 1.3's
   teleport instead of the game's console (`coc`, `cow`, `positioncell` run by the add-on). It reaches any building

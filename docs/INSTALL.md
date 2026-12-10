@@ -24,7 +24,7 @@ Each OblivionMP version only loads mods built for it, so pick the mod for your s
 
 | OblivionMP server | Co-op Quest Sync |
 | --- | --- |
-| 1.3.0 | 0.11.0 and later |
+| 1.3.0 or 1.3.1 | 0.11.0 and later |
 | 1.2.0 | 0.10.0 to 0.10.4 |
 | 1.1.0 or 1.1.1 | 0.8.0 to 0.9.10 |
 | 1.0.x | 0.6 and older |
@@ -86,12 +86,23 @@ Remastered**, **Manage**, **Browse local files**).
 
 That's it for the server. It hands the mod to every player when they join.
 
+### Moving from OblivionMP 1.3.0 to 1.3.1
+
+OblivionMP 1.3.1 is a hotfix that comes as a new server folder; the mod doesn't change (the same 0.11 build works on
+both). Set it up as ReadyM describes (stop the old server, then copy `saves`, `data`, `branding` and `config.json`
+from the old server folder into the new one), then:
+
+1. **Server:** copy `coop-quest-sync-state.json`, every `coop-quest-sync-strings*.json` and
+   `coop-quest-sync-original-world.sav` (if there is one) from the old server folder into the new one, next to
+   `server.exe`.
+2. **Server:** copy `<old server folder>\mods\CoopQuestSync` into the new `<server folder>\mods\`.
+3. **Every player's PC:** nothing to do. The ReadyM Launcher updates OblivionMP to 1.3.1 before it connects you.
+
 ### Moving from OblivionMP 1.2 to 1.3
 
 OblivionMP 1.3 comes as a new server folder, and it needs Co-op Quest Sync **0.11.0** or later: the 0.10 builds
-don't load on it. ReadyM is fixing two 1.3.0 problems in a hotfix (buying from NPCs, and some shop doors that stay
-open at night, see [known issues](KNOWN-ISSUES.md#oblivionmp-13)): if your group shops a lot, you may want to wait
-for it. Set the new server up as ReadyM describes (stop the old server, then copy `saves`, `data`, `branding` and the
+don't load on it. Use OblivionMP **1.3.1**: on 1.3.0, buying from NPCs doesn't work (see
+[known issues](KNOWN-ISSUES.md#oblivionmp-13)). Set the new server up as ReadyM describes (stop the old server, then copy `saves`, `data`, `branding` and the
 server's own `config.json` from the old server folder into the new one), then:
 
 1. **Server:** copy `coop-quest-sync-state.json` and every `coop-quest-sync-strings*.json` from the old server
