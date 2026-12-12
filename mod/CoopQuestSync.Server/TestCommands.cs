@@ -34,7 +34,7 @@ namespace CoopQuestSync.Server;
 [Service]
 public sealed partial class TestCommands(IChat chat, IEntities entities, QuestTokenSync sync, GameData data,
     ConversationRelay talks, PartyService party, ReturnOnJoin returns, CombatService combat, CoopRpc rpc, CommandAccess access,
-    TeleportService teleport, RestVote rest, ShopKeepers shops)
+    TeleportService teleport, RestVote rest)
 {
     private const string Ghost = "Ghost";
     private const string Usage = "/coop follow | join | revive | giveup | goto [name | lock | unlock] | accept [name] | yes | no, /coop calm [player | all | near], or /coop test talk [ask] | stop | stage <quest> <stage> | effects <quest> | revive (or heal) | voice | pin | back | goto | askme | rest [hours] | status | asghost on|off";
@@ -215,7 +215,7 @@ public sealed partial class TestCommands(IChat chat, IEntities entities, QuestTo
                     + $"talking {view.InDialogue}, menu {talks.Activity(sender) ?? "none"}, in combat {view.InCombat}, frozen {view.WantFrozen}. "
                     + $"Effect switches now ({phase}): {string.Join(", ", allowed)}. Dialogue text loaded: {(data.HasText ? "yes" : "no")}. "
                     + $"Your game's language: {view.Language ?? "not known yet"}{(view.Language is { } lang ? $" (server has {data.Learned(lang).Found} texts learned in it)" : "")}. "
-                    + returns.Describe(sender) + " " + teleport.Describe(sender) + " " + combat.Describe() + " " + rest.Describe() + " " + shops.Describe());
+                    + returns.Describe(sender) + " " + teleport.Describe(sender) + " " + combat.Describe() + " " + rest.Describe());
                 break;
             }
 

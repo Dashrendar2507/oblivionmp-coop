@@ -44,12 +44,6 @@ public sealed class CoopSettings
     /// </summary>
     public bool HiddenNpcs { get; set; } = true;
 
-    /// <summary>
-    /// While a shop's street door is unlocked, a seller who is somewhere else is put back at their counter
-    /// (<see cref="ShopKeepers"/>).
-    /// </summary>
-    public bool ShopKeepers { get; set; } = true;
-
     // ---- Conversations ----
 
     /// <summary>Who sees someone's conversation: "everyone", "area" (same interior or exterior space) or "off".</summary>
@@ -93,6 +87,12 @@ public sealed class CoopSettings
 
     /// <summary>A black screen with one line while the game moves a player (back on join, or to a teammate).</summary>
     public bool TravelScreen { get; set; } = true;
+
+    /// <summary>
+    /// Moves players with OblivionMP 1.3's own teleport (back where they left, to a teammate, after dying, to the sewer
+    /// exit). Off: through the game's console (coc, cow, positioncell; needs the add-on), as before 0.11.1.
+    /// </summary>
+    public bool SdkTeleport { get; set; } = true;
 
     /// <summary>Players can travel to a teammate whenever they like: /coop goto &lt;name&gt; or the goto key.</summary>
     public bool TeleportAnytime { get; set; } = true;
