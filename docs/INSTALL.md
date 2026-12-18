@@ -24,7 +24,7 @@ Each OblivionMP version only loads mods built for it, so pick the mod for your s
 
 | OblivionMP server | Co-op Quest Sync |
 | --- | --- |
-| 1.3.0 or 1.3.1 | 0.11.0 and later |
+| 1.3.0, 1.3.1 or 1.3.2 | 0.11.0 and later |
 | 1.2.0 | 0.10.0 to 0.10.4 |
 | 1.1.0 or 1.1.1 | 0.8.0 to 0.9.10 |
 | 1.0.x | 0.6 and older |
@@ -34,7 +34,9 @@ Each OblivionMP version only loads mods built for it, so pick the mod for your s
 `<server folder>` is the folder you unzipped the OblivionMP server into, the one with `server.exe` in it. `<game
 folder>` is where Oblivion Remastered is installed: on Steam, by default,
 `C:\Program Files (x86)\Steam\steamapps\common\Oblivion Remastered\` (in Steam: right-click **Oblivion
-Remastered**, **Manage**, **Browse local files**).
+Remastered**, **Manage**, **Browse local files**). On Xbox Game Pass it's usually
+`C:\XboxGames\The Elder Scrolls IV- Oblivion Remastered\Content\` (in the Xbox app: the game's **...** menu,
+**Manage**, **Files**, **Browse**), and the game's `Binaries\Win64` folder below is `Binaries\WinGDK` instead.
 
 | What | Where |
 | --- | --- |
@@ -86,17 +88,17 @@ Remastered**, **Manage**, **Browse local files**).
 
 That's it for the server. It hands the mod to every player when they join.
 
-### Moving from OblivionMP 1.3.0 to 1.3.1
+### Moving to a newer OblivionMP 1.3 (1.3.1, 1.3.2)
 
-OblivionMP 1.3.1 is a hotfix that comes as a new server folder; the mod doesn't change (the same 0.11 build works on
-both). Set it up as ReadyM describes (stop the old server, then copy `saves`, `data`, `branding` and `config.json`
+OblivionMP 1.3.1 (a hotfix) and 1.3.2 (Xbox Game Pass support) each come as a new server folder; the mod doesn't
+change (the same 0.11 build works on all of 1.3). Set it up as ReadyM describes (stop the old server, then copy `saves`, `data`, `branding` and `config.json`
 from the old server folder into the new one), then:
 
 1. **Server:** copy `coop-quest-sync-state.json`, every `coop-quest-sync-strings*.json` and
    `coop-quest-sync-original-world.sav` (if there is one) from the old server folder into the new one, next to
    `server.exe`.
 2. **Server:** copy `<old server folder>\mods\CoopQuestSync` into the new `<server folder>\mods\`.
-3. **Every player's PC:** nothing to do. The ReadyM Launcher updates OblivionMP to 1.3.1 before it connects you.
+3. **Every player's PC:** nothing to do. The ReadyM Launcher updates OblivionMP to the server's version before it connects you.
 
 ### Moving from OblivionMP 1.2 to 1.3
 

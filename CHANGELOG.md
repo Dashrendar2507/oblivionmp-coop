@@ -1,5 +1,11 @@
 # Changelog
 
+## Docs after 0.11.1
+
+* **OblivionMP 1.3.2** works with 0.11.1 as it is (the SDK is still 1.3.0). The docs list 1.3.2 as supported, the
+  INSTALL steps cover moving to any newer 1.3, and the known issues and report forms mention the Xbox Game Pass
+  version that 1.3.2 lets players use (not tried with the mod yet; its UE4SS.log is under `Binaries\WinGDK`).
+
 ## 0.11.1 (test build)
 
 * **Runs on OblivionMP 1.3.1** too (no rebuild: 1.3.1 keeps the 1.3.0 SDK). The docs now recommend 1.3.1, which

@@ -78,8 +78,8 @@ body:
     id: oblivionmp
     attributes:
       label: OblivionMP server version
-      description: The server package's version, such as 1.3.1 (it's in the server folder's name, or the server log's list of mods).
-      placeholder: "1.3.1"
+      description: The server package's version, such as 1.3.2 (it's in the server folder's name, or the server log's list of mods).
+      placeholder: "1.3.2"
     validations:
       required: true
 
@@ -111,7 +111,8 @@ body:
       description: |
         On your PC: `<game folder>\OblivionRemastered\Binaries\Win64\UE4SS.log` (on Steam, by default
         `C:\Program Files (x86)\Steam\steamapps\common\Oblivion Remastered\OblivionRemastered\Binaries\Win64\UE4SS.log`),
-        copied before restarting the game (it's overwritten on every start). Drag the file into this box.
+        On Xbox Game Pass it's in `Binaries\WinGDK` instead of `Binaries\Win64`.
+        Copy it before restarting the game (it's overwritten on every start). Drag the file into this box.
     validations:
       required: true
 
