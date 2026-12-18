@@ -104,9 +104,12 @@ file whether it's on the server or on the player's PC.
    that, nothing else to do.
 
 **Requirements:** Oblivion Remastered with all its official plugins (see [known issues](docs/KNOWN-ISSUES.md)), the
-ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.3.1 server** (1.3.0 works too) with the mods it ships with (the Chat mod is
+ReadyM Launcher (0.34.1 or later), and an **OblivionMP 1.3.1 or 1.3.2 server** (1.3.0 works too) with the mods it ships with (the Chat mod is
 required). Version 0.11.0 and later are built for OblivionMP 1.3 and don't load on 1.2; versions 0.10.0 to 0.10.4 are
 for 1.2, and 0.8.0 to 0.9.10 for 1.1 ([which version for which server](docs/INSTALL.md#what-you-need)).
+The Steam version of the game is the one we test with. OblivionMP 1.3.2 also lets players join from the **Xbox Game
+Pass** version (server on 1.3.2, ReadyM Launcher 0.36.0); the mod should work there too, but nobody has tried it yet
+([details](docs/KNOWN-ISSUES.md#oblivionmp-13)).
 
 ## Known issues
 

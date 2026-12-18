@@ -37,13 +37,18 @@ names worked out from the game's ids.
 
 ## OblivionMP 1.3
 
-Versions 0.11.0 and later are built for OblivionMP SDK 1.3.0 and run on OblivionMP 1.3.0 and 1.3.1 (the SDK didn't
-change in 1.3.1); they don't load on 1.2. They haven't been played in game yet. What's to know about 1.3:
+Versions 0.11.0 and later are built for OblivionMP SDK 1.3.0 and run on OblivionMP 1.3.0, 1.3.1 and 1.3.2 (the SDK
+didn't change in 1.3.1 or 1.3.2); they don't load on 1.2. They haven't been played in game yet. What's to know about 1.3:
 
 * **Use OblivionMP 1.3.1.** On 1.3.0, buying from NPCs doesn't work (the item never reaches your inventory, and the
   others still see it in the merchant's stock); 1.3.1 fixes it, along with NPCs that wouldn't follow you through a
   door and three crashes.
-* **Some shop doors don't lock at night** (OblivionMP, still listed on 1.3.1), in the Market District for example.
+* **Xbox Game Pass hasn't been tried with the mod.** OblivionMP 1.3.2 lets players join from the Game Pass version of
+  the game (the server must be on 1.3.2, and players need ReadyM Launcher 0.36.0). Nothing in the mod is tied to
+  Steam, but its UE4SS add-on and the way the game's text is read from the game's files have only run on Steam so
+  far. If a Game Pass player gets no quest pop-up closing or no overlay text, please report it with their
+  `UE4SS.log` (in the game's `OblivionRemastered\Binaries\WinGDK\` folder).
+* **Some shop doors don't lock at night** (OblivionMP, still listed on 1.3.2), in the Market District for example.
   The mod treats a shop as open while its street door is unlocked, so those shops stay open at night too: no
   trespassing there.
 * **Shops follow their shopkeepers again.** OblivionMP 1.3 runs NPCs' daily schedules even while no player is near:

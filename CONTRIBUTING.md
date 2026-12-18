@@ -86,13 +86,15 @@ This is the game-side log, including our add-on's `[CoopQuestSyncUI]` lines.
 * Steam: right-click **Oblivion Remastered**, **Manage**, **Browse local files**, then open
   `OblivionRemastered\Binaries\Win64\UE4SS.log`. With the default Steam folder that's
   `C:\Program Files (x86)\Steam\steamapps\common\Oblivion Remastered\OblivionRemastered\Binaries\Win64\UE4SS.log`.
+* Xbox Game Pass: in the Xbox app, the game's **...** menu, **Manage**, **Files**, **Browse**, then open
+  `OblivionRemastered\Binaries\WinGDK\UE4SS.log`. Please also say in the report that you play from Game Pass.
 * It's overwritten every time the game starts, so **copy it before you start the game again**.
 
 ### Versions and load order
 
 * **Mod version** (on the server): the `"version"` line in `<server folder>\mods\CoopQuestSync\manifest.json`
   (open it in Notepad), or the name of the zip you downloaded, such as `CoopQuestSync-0.11.1.zip`.
-* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.3.1`, or
+* **OblivionMP version** (on the server): the name of the server package, such as `oblivion-server-win64-1.3.2`, or
   the SDK version in the server log's list of mods.
 * **Load order** (on each player's PC): attach your `Plugins.txt` from
   `<game folder>\OblivionRemastered\Content\Dev\ObvData\Data\`.
